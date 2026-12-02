@@ -25,6 +25,16 @@
 - virsh -c qemu:///system list --all
 - virsh -c qemu:///system vol-list default
 
+### Pre-req
+
+- sudo dnf install virt-install virt-customize
+
+```bash
+sudo cp ~/Downloads/Fedora-Server-dvd-x86_64-45-1.4.iso /var/lib/libvirt/images/Fedora-Server-dvd-x86_64-45-1.4.iso
+sudo chmod 0644 /var/lib/libvirt/images/Fedora-Server-dvd-x86_64-45-1.4.iso
+```
+
+
 ## Temporary design
 
 - Be able to run a Minimal gnome environment
