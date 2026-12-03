@@ -1,0 +1,175 @@
+# Install GitLab Runner with a rootless Podman backend for the docker executor.
+# Run locally by cloud-init (as root) from create_gitlab_runner_vm.sh.
+# Manual run: ansible-playbook -i localhost, -c local gitlab-runner-install.yaml
+#
+# The runner is NOT registered here, so the image holds no runner token and can
+# be cloned safely. Register each clone with gitlab-runner-register.yaml.
+- name: Install GitLab Runner host
+  hosts: localhost
+  connection: local
+  become: true
+  vars:
+    runner_user: gitlab-runner
+    runner_home: /home/gitlab-runner
+    # "latest" or a pinned release tag, e.g. "v18.6.0".
+    gitlab_runner_version: latest
+    gitlab_runner_download_base: "https://gitlab-runner-downloads.s3.amazonaws.com/{{ gitlab_runner_version }}"
+    gitlab_runner_arch_map:
+      x86_64: amd64
+      aarch64: arm64
+    gitlab_runner_arch: "{{ gitlab_runner_arch_map[ansible_facts['architecture']] }}"
+    gitlab_runner_binary: "binaries/gitlab-runner-linux-{{ gitlab_runner_arch }}"
+  tasks:
+    - name: Install container and runner dependencies
+      ansible.builtin.dnf5:
+        name:
+          - podman
+          - git
+          - git-lfs
+          - curl
+          - ca-certificates
+          - dnf5-plugin-automatic
+        state: present
+
+    # Regular (non-system) user so useradd assigns subuid/subgid ranges,
+    # which rootless Podman needs.
+    - name: Create the runner user
+      ansible.builtin.user:
+        name: "{{ runner_user }}"
+        home: "{{ runner_home }}"
+        shell: /bin/bash
+        password_lock: true
+        create_home: true
+      register: runner_user_info
+
+    - name: Verify subuid range exists for the runner user
+      ansible.builtin.command: "grep -q '^{{ runner_user }}:' /etc/subuid /etc/subgid"
+      changed_when: false
+
+    - name: Check linger state for the runner user
+      ansible.builtin.stat:
+        path: "/var/lib/systemd/linger/{{ runner_user }}"
+      register: linger_file
+
+    - name: Enable linger so the runner user's Podman socket starts at boot
+      ansible.builtin.command: "loginctl enable-linger {{ runner_user }}"
+      when: not linger_file.stat.exists
+      changed_when: true
+
+    # Enable the user socket via the wants symlink: deterministic during
+    # cloud-init, with no dependency on a running user systemd instance.
+    - name: Create user systemd wants directory
+      ansible.builtin.file:
+        path: "{{ runner_home }}/.config/systemd/user/sockets.target.wants"
+        state: directory
+        owner: "{{ runner_user }}"
+        group: "{{ runner_user }}"
+        mode: "0755"
+
+    - name: Enable rootless Podman socket for the runner user
+      ansible.builtin.file:
+        src: /usr/lib/systemd/user/podman.socket
+        dest: "{{ runner_home }}/.config/systemd/user/sockets.target.wants/podman.socket"
+        state: link
+        owner: "{{ runner_user }}"
+        group: "{{ runner_user }}"
+        follow: false
+
+    - name: Fix ownership of the runner user's .config tree
+      ansible.builtin.file:
+        path: "{{ runner_home }}/.config"
+        state: directory
+        owner: "{{ runner_user }}"
+        group: "{{ runner_user }}"
+        recurse: true
+
+    - name: Fetch GitLab Runner release checksums
+      ansible.builtin.uri:
+        url: "{{ gitlab_runner_download_base }}/release.sha256"
+        return_content: true
+        validate_certs: true
+      register: runner_checksums
+
+    - name: Extract the checksum for the runner binary
+      ansible.builtin.set_fact:
+        gitlab_runner_sha256: >-
+          {{ runner_checksums.content
+             | regex_search('([0-9a-f]{64})\s+\*?' ~ (gitlab_runner_binary | regex_escape) ~ '\s*$', '\1', multiline=true)
+             | first }}
+
+    - name: Download GitLab Runner binary (checksum verified)
+      ansible.builtin.get_url:
+        url: "{{ gitlab_runner_download_base }}/{{ gitlab_runner_binary }}"
+        dest: /usr/local/bin/gitlab-runner
+        checksum: "sha256:{{ gitlab_runner_sha256 }}"
+        owner: root
+        group: root
+        mode: "0755"
+        validate_certs: true
+
+    - name: Restore SELinux context on the runner binary
+      ansible.builtin.command: restorecon -v /usr/local/bin/gitlab-runner
+      register: restorecon_out
+      changed_when: restorecon_out.stdout | length > 0
+
+    - name: Create runner config directory
+      ansible.builtin.file:
+        path: /etc/gitlab-runner
+        state: directory
+        owner: root
+        group: root
+        mode: "0700"
+
+    - name: Check for existing gitlab-runner service unit
+      ansible.builtin.stat:
+        path: /etc/systemd/system/gitlab-runner.service
+      register: runner_unit
+
+    - name: Install gitlab-runner as a systemd service
+      ansible.builtin.command: >-
+        /usr/local/bin/gitlab-runner install
+        --user {{ runner_user }}
+        --working-directory {{ runner_home }}
+        --config /etc/gitlab-runner/config.toml
+      when: not runner_unit.stat.exists
+      changed_when: true
+
+    - name: Enable gitlab-runner service
+      ansible.builtin.systemd_service:
+        name: gitlab-runner
+        enabled: true
+        daemon_reload: true
+
+    - name: Apply security updates automatically
+      ansible.builtin.copy:
+        dest: /etc/dnf/automatic.conf
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          [commands]
+          upgrade_type = security
+          apply_updates = yes
+          reboot = never
+
+    - name: Enable dnf5-automatic timer
+      ansible.builtin.systemd_service:
+        name: dnf5-automatic.timer
+        enabled: true
+
+    - name: Create share directory for the register playbook
+      ansible.builtin.file:
+        path: /usr/local/share/gitlab-runner
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Ship the register playbook for use on clones
+      ansible.builtin.copy:
+        src: /root/gitlab-runner-register.yaml
+        dest: /usr/local/share/gitlab-runner/gitlab-runner-register.yaml
+        remote_src: true
+        owner: root
+        group: root
+        mode: "0644"

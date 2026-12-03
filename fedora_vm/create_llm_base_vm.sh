@@ -29,9 +29,9 @@ if [[ "$SOURCE_QCOW_FILE" == *"/"* ]]; then
     # Looks like a path (absolute, "~/...", or relative) rather than a bare image name.
     BASE_IMAGE_PATH="${SOURCE_QCOW_FILE/#\~/$HOME}"
 elif [[ "$SOURCE_QCOW_FILE" == *.qcow2 ]]; then
-    BASE_IMAGE_PATH="$HOME/tmp/${SOURCE_QCOW_FILE}"   # produced by virt-cloud-builder.sh
+    BASE_IMAGE_PATH="${BASE_IMAGE_DIR:?}/${SOURCE_QCOW_FILE}"   # produced by virt-cloud-builder.sh
 else
-    BASE_IMAGE_PATH="$HOME/tmp/${SOURCE_QCOW_FILE}.qcow2"   # produced by virt-cloud-builder.sh
+    BASE_IMAGE_PATH="${BASE_IMAGE_DIR:?}/${SOURCE_QCOW_FILE}.qcow2"   # produced by virt-cloud-builder.sh
 fi
 
 # ── Adjust these variables ──────────────────────────────────────

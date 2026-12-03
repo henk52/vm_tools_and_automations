@@ -16,7 +16,7 @@ source "$(dirname "$0")/common_all.sh"
 # To get the tools
 # sudo apt install guestfs-tools
 
-readonly KVM_IMAGE_DESTINATION_DIRECTORY="${HOME}/tmp"
+readonly KVM_IMAGE_DESTINATION_DIRECTORY="${BASE_IMAGE_DIR:?}"
 readonly KVM_IMAGE_FORMAT="qcow2"
 
 SOURCE_VM_NAME="$1"
@@ -53,9 +53,9 @@ resolve_source_disk_path() {
 SOURCE_DISK_PATH="$(resolve_source_disk_path "${SOURCE_VM_NAME}")"
 readonly SOURCE_DISK_PATH
 
-mkdir -p "${KVM_IMAGE_DESTINATION_DIRECTORY:?}"
+sudo mkdir -p "${KVM_IMAGE_DESTINATION_DIRECTORY:?}"
 
-# Copies the VM's disk out of /var/lib/libvirt/images so it can be cleaned without touching the original.
+# Copies the VM's disk into ${BASE_IMAGE_DIR} so it can be cleaned without touching the original.
 sudo qemu-img convert -p -O "${KVM_IMAGE_FORMAT:?}" "${SOURCE_DISK_PATH:?}" "${VB_FA:?}"
 
 # If you need to debug the process_

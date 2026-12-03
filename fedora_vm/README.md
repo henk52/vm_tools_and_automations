@@ -3,7 +3,7 @@
 - sudo ./create_base_vm.sh
   - ./destroy_base_vm.sh
 - ./virt_cloud_builder.sh ks_fedora_minimal base_fedora_minimal
-  - rm ~/tmp/base_fedora_minimal.qcow2
+  - sudo rm /var/lib/libvirt/images/base/base_fedora_minimal.qcow2
 - ./create_dev_gui_vm.sh base_fedora_minimal.qcow2 base_dev_gui
   - ~32 min
   - ./destroy_base_vm.sh base_dev_gui
@@ -19,6 +19,22 @@
 - ./clone_llm_base_vm.sh gui_vm dev_gui
 - ./run_vm.sh gui_vm
 
+
+### GitLab runner VM
+
+- ./create_gitlab_runner_vm.sh base_fedora_minimal.qcow2 base_gitlab_runner
+  - Headless. Installs GitLab Runner (docker executor on rootless Podman) via playbooks/gitlab-runner-install.yaml.
+  - No runner token in the image. Safe to clone.
+  - Override resources with `VCPUS=8 MEM_MB=16384 ./create_gitlab_runner_vm.sh ...`
+- ./clone_base_vm.sh base_gitlab_runner runner_01 [disk-size-gb]
+- ./run_vm.sh runner_01
+- Register inside the clone. Token (glrt-...) from GitLab Settings > CI/CD > Runners > New runner. Prompted, or read from `GITLAB_RUNNER_TOKEN`.
+
+```bash
+sudo ansible-playbook -i localhost, -c local \
+  /usr/local/share/gitlab-runner/gitlab-runner-register.yaml \
+  -e gitlab_url=https://gitlab.example.com
+```
 
 - virsh -c qemu:///system domifaddr gui_vm
 

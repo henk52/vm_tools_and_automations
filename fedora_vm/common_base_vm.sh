@@ -2,7 +2,7 @@
 
 
 # Add iso to known kvm ISOs
-# sudo cp ~/Downloads/Fedora-Server-dvd-x86_64-44-1.7.iso /var/lib/libvirt/images/
+# sudo cp ~/Downloads/Fedora-Server-dvd-x86_64-45-1.4.iso /var/lib/libvirt/images/
 # sudo virsh pool-refresh default
 # virsh -c qemu:///system vol-list default
 ISO="/var/lib/libvirt/images/Fedora-Server-dvd-x86_64-45-1.4.iso"

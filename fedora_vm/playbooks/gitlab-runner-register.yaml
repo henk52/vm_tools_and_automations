@@ -1,0 +1,92 @@
+# Register this VM with a GitLab instance. Run inside a cloned runner VM:
+#   sudo ansible-playbook -i localhost, -c local \
+#     /usr/local/share/gitlab-runner/gitlab-runner-register.yaml \
+#     -e gitlab_url=https://gitlab.example.com
+#
+# The runner authentication token (glrt-...) comes from GitLab:
+#   Settings > CI/CD > Runners > New runner.
+# The playbook prompts for the token (hidden input), or reads it from the
+# GITLAB_RUNNER_TOKEN environment variable. The token is never placed on a
+# command line and is only stored in /etc/gitlab-runner/config.toml (0600).
+- name: Register GitLab Runner
+  hosts: localhost
+  connection: local
+  become: true
+  vars_prompt:
+    - name: gitlab_runner_token_prompt
+      prompt: "Runner authentication token (glrt-...), leave empty to use GITLAB_RUNNER_TOKEN"
+      private: true
+      default: ""
+  vars:
+    runner_user: gitlab-runner
+    gitlab_url: ""
+    runner_name: "{{ ansible_facts['hostname'] }}"
+    runner_default_image: "registry.fedoraproject.org/fedora:latest"
+    runner_concurrent: "{{ ansible_facts['processor_vcpus'] }}"
+    gitlab_runner_token: >-
+      {{ gitlab_runner_token_prompt | default('', true)
+         or lookup('ansible.builtin.env', 'GITLAB_RUNNER_TOKEN') }}
+  tasks:
+    - name: Validate inputs
+      ansible.builtin.assert:
+        that:
+          - gitlab_url is match('^https://')
+          - gitlab_runner_token | length > 0
+        fail_msg: "Set -e gitlab_url=https://... and provide a runner token."
+
+    - name: Look up the runner user's UID
+      ansible.builtin.getent:
+        database: passwd
+        key: "{{ runner_user }}"
+
+    - name: Set Podman socket path
+      ansible.builtin.set_fact:
+        podman_socket: "unix:///run/user/{{ ansible_facts['getent_passwd'][runner_user][1] }}/podman/podman.sock"
+
+    - name: Check for an existing registration
+      ansible.builtin.command: grep -q '^\[\[runners\]\]' /etc/gitlab-runner/config.toml
+      register: already_registered
+      failed_when: false
+      changed_when: false
+
+    - name: Register the runner (docker executor on rootless Podman)
+      ansible.builtin.command:
+        argv:
+          - /usr/local/bin/gitlab-runner
+          - register
+          - --non-interactive
+          - --config
+          - /etc/gitlab-runner/config.toml
+          - --url
+          - "{{ gitlab_url }}"
+          - --name
+          - "{{ runner_name }}"
+          - --executor
+          - docker
+          - --docker-host
+          - "{{ podman_socket }}"
+          - --docker-image
+          - "{{ runner_default_image }}"
+          - --docker-privileged=false
+      environment:
+        CI_SERVER_TOKEN: "{{ gitlab_runner_token }}"
+      when: already_registered.rc != 0
+      no_log: true
+      changed_when: true
+
+    - name: Set concurrent job limit
+      ansible.builtin.lineinfile:
+        path: /etc/gitlab-runner/config.toml
+        regexp: '^concurrent\s*='
+        line: "concurrent = {{ runner_concurrent }}"
+        mode: "0600"
+
+    - name: Restart gitlab-runner
+      ansible.builtin.systemd_service:
+        name: gitlab-runner
+        state: restarted
+        enabled: true
+
+    - name: Verify the runner can reach GitLab
+      ansible.builtin.command: /usr/local/bin/gitlab-runner verify --config /etc/gitlab-runner/config.toml
+      changed_when: false
