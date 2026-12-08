@@ -19,6 +19,12 @@
 - ./clone_llm_base_vm.sh gui_vm dev_gui
 - ./run_vm.sh gui_vm
 
+sudo usermod -aG libvirt hck
+
+Required on Fedora45 to allow the vm to ping 8.8.8.8
+sudo iptables -I DOCKER-USER -i virbr0 -j ACCEPT
+sudo iptables -I DOCKER-USER -o virbr0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+
 
 ### GitLab runner VM
 

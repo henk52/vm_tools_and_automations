@@ -1,0 +1,2565 @@
+./virt_cloud_builder.sh ks_fedora_minimal base_fedora_minimal
+[sudo] password for hck: 
+    (100.00/100%)
+[   0.0] Examining the guest ...
+libguestfs: launch: program=virt-customize
+libguestfs: launch: version=1.60.1fedora=44,release=2.fc44,libvirt
+libguestfs: launch: backend registered: direct
+libguestfs: launch: backend registered: libvirt
+libguestfs: launch: backend=libvirt
+libguestfs: launch: tmpdir=/tmp/libguestfs7pTeC8
+libguestfs: launch: umask=0022
+libguestfs: launch: euid=0
+libguestfs: launch: host: Linux latitude-5420-f 7.3.4-200.fc44.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Nov 10 22:45:35 UTC 2026 x86_64
+libguestfs: libvirt version = 12000000
+libguestfs: guest random name = guestfs-c037x0dgp2w9c1px
+libguestfs: connect to libvirt
+libguestfs: opening libvirt handle: URI = qemu:///system, auth = default+wrapper, flags = 0
+libguestfs: successfully opened libvirt handle: conn = 0x5639390592f0
+libguestfs: qemu version (reported by libvirt) = 10002002
+libguestfs: get libvirt capabilities
+libguestfs: parsing capabilities XML
+libguestfs: parsing domcapabilities XML
+libguestfs: build appliance
+libguestfs: begin building supermin appliance
+libguestfs: run supermin
+libguestfs: command: run: /usr/bin/supermin
+libguestfs: command: run: \ --build
+libguestfs: command: run: \ --verbose
+libguestfs: command: run: \ --if-newer
+libguestfs: command: run: \ --lock /var/tmp/.guestfs-0/lock
+libguestfs: command: run: \ --copy-kernel
+libguestfs: command: run: \ -f ext2
+libguestfs: command: run: \ --host-cpu x86_64
+libguestfs: command: run: \ /usr/lib64/guestfs/supermin.d
+libguestfs: command: run: \ -o /var/tmp/.guestfs-0/appliance.d
+supermin: version: 5.3.5
+supermin: rpm: detected RPM version 6.0
+supermin: rpm: detected RPM architecture x86_64
+supermin: package handler: fedora/rpm
+supermin: acquiring lock on /var/tmp/.guestfs-0/lock
+supermin: if-newer: output does not need rebuilding
+libguestfs: finished building supermin appliance
+libguestfs: command: run: qemu-img --help | grep -sqE -- '\binfo\b.*-U\b'
+libguestfs: command: run: qemu-img
+libguestfs: command: run: \ info
+libguestfs: command: run: \ --output json
+libguestfs: command: run: \ /var/tmp/.guestfs-0/appliance.d/root
+libguestfs: parse_json: qemu-img info JSON output:\n{\n    "children": [\n        {\n            "name": "file",\n            "info": {\n                "children": [\n                ],\n                "virtual-size": 4294967296,\n                "filename": "/var/tmp/.guestfs-0/appliance.d/root",\n                "format": "file",\n                "actual-size": 449585152,\n                "format-specific": {\n                    "type": "file",\n                    "data": {\n                    }\n                },\n                "dirty-flag": false\n            }\n        }\n    ],\n    "virtual-size": 4294967296,\n    "filename": "/var/tmp/.guestfs-0/appliance.d/root",\n    "format": "raw",\n    "actual-size": 449585152,\n    "dirty-flag": false\n}\n\n
+libguestfs: command: run: qemu-img
+libguestfs: command: run: \ create
+libguestfs: command: run: \ -f qcow2
+libguestfs: command: run: \ -o backing_file=/var/tmp/.guestfs-0/appliance.d/root,backing_fmt=raw
+libguestfs: command: run: \ /tmp/libguestfs7pTeC8/overlay1.qcow2
+libguestfs: Formatting '/tmp/libguestfs7pTeC8/overlay1.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=4294967296 backing_file=/var/tmp/.guestfs-0/appliance.d/root backing_fmt=raw lazy_refcounts=off refcount_bits=16\n
+libguestfs: create libvirt XML
+libguestfs: libvirt XML:\n<?xml version="1.0"?>\n<domain type="kvm" xmlns:qemu="http://libvirt.org/schemas/domain/qemu/1.0">\n  <name>guestfs-c037x0dgp2w9c1px</name>\n  <memory unit="MiB">1280</memory>\n  <currentMemory unit="MiB">1280</currentMemory>\n  <cpu mode="maximum">\n    <feature policy="disable" name="la57"/>\n  </cpu>\n  <vcpu>1</vcpu>\n  <features>\n    <acpi/>\n  </features>\n  <clock offset="utc">\n    <timer name="rtc" tickpolicy="catchup"/>\n    <timer name="pit" tickpolicy="delay"/>\n    <timer name="hpet" present="no"/>\n  </clock>\n  <os>\n    <type machine="q35">hvm</type>\n    <kernel>/var/tmp/.guestfs-0/appliance.d/kernel</kernel>\n    <initrd>/var/tmp/.guestfs-0/appliance.d/initrd</initrd>\n    <cmdline>panic=1 console=ttyS0 edd=off udevtimeout=6000 udev.event-timeout=6000 no_timer_check printk.time=1 cgroup_disable=memory usbcore.nousb cryptomgr.notests tsc=reliable 8250.nr_uarts=1 root=UUID=0eb77089-d133-4b20-8755-524d485949fc selinux=0 guestfs_verbose=1 TERM=xterm-256color</cmdline>\n    <bios useserial="yes"/>\n  </os>\n  <on_reboot>destroy</on_reboot>\n  <devices>\n    <rng model="virtio">\n      <backend model="random">/dev/urandom</backend>\n    </rng>\n    <controller type="scsi" index="0" model="virtio-scsi"/>\n    <disk device="disk" type="file">\n      <source file="/var/lib/libvirt/images/base/base_fedora_minimal.qcow2"/>\n      <target dev="sda" bus="scsi"/>\n      <driver name="qemu" type="qcow2" cache="writeback" discard="unmap"/>\n      <address type="drive" controller="0" bus="0" target="0" unit="0"/>\n    </disk>\n    <disk type="file" device="disk">\n      <source file="/tmp/libguestfs7pTeC8/overlay1.qcow2"/>\n      <target dev="sdb" bus="scsi"/>\n      <driver name="qemu" type="qcow2" cache="unsafe"/>\n      <address type="drive" controller="0" bus="0" target="1" unit="0"/>\n    </disk>\n    <serial type="unix">\n      <source mode="connect" path="/tmp/libguestfsBSDZjC/console.sock"/>\n      <target port="0"/>\n    </serial>\n    <channel type="unix">\n      <source mode="connect" path="/tmp/libguestfsBSDZjC/guestfsd.sock"/>\n      <target type="virtio" name="org.libguestfs.channel.0"/>\n    </channel>\n    <controller type="usb" model="none"/>\n    <memballoon model="none"/>\n  </devices>\n  <qemu:commandline>\n    <qemu:env name="TMPDIR" value="/var/tmp"/>\n  </qemu:commandline>\n</domain>\n
+libguestfs: command: run: ls
+libguestfs: command: run: \ -a
+libguestfs: command: run: \ -l
+libguestfs: command: run: \ -R
+libguestfs: command: run: \ -Z /var/tmp/.guestfs-0
+libguestfs: /var/tmp/.guestfs-0:
+libguestfs: total 12
+libguestfs: drwxr-xr-x.  3 root root unconfined_u:object_r:user_tmp_t:s0 4096 Dec  8 17:17 .
+libguestfs: drwxrwxrwt. 22 root root system_u:object_r:tmp_t:s0          4096 Dec  8 17:17 ..
+libguestfs: drwxr-xr-x.  2 root root unconfined_u:object_r:user_tmp_t:s0 4096 Dec  7 22:01 appliance.d
+libguestfs: -rw-r--r--.  1 root root unconfined_u:object_r:user_tmp_t:s0    0 Dec  2 08:52 lock
+libguestfs: 
+libguestfs: /var/tmp/.guestfs-0/appliance.d:
+libguestfs: total 465528
+libguestfs: drwxr-xr-x. 2 root root unconfined_u:object_r:user_tmp_t:s0       4096 Dec  7 22:01 .
+libguestfs: drwxr-xr-x. 3 root root unconfined_u:object_r:user_tmp_t:s0       4096 Dec  8 17:17 ..
+libguestfs: -rw-r--r--. 1 root root unconfined_u:object_r:user_tmp_t:s0    7843840 Dec  8 17:17 initrd
+libguestfs: -rwxr-xr-x. 1 root root unconfined_u:object_r:user_tmp_t:s0   19261800 Dec  8 17:17 kernel
+libguestfs: -rw-r--r--. 1 qemu qemu system_u:object_r:virt_content_t:s0 4294967296 Dec  8 17:17 root
+libguestfs: command: run: ls
+libguestfs: command: run: \ -a
+libguestfs: command: run: \ -l
+libguestfs: command: run: \ -Z /tmp/libguestfsBSDZjC
+libguestfs: total 0
+libguestfs: drwxr-xr-x.  2 root root unconfined_u:object_r:user_tmp_t:s0  80 Dec  8 17:17 .
+libguestfs: drwxrwxrwt. 27 root root system_u:object_r:tmp_t:s0          580 Dec  8 17:17 ..
+libguestfs: srw-rw----.  1 root root unconfined_u:object_r:user_tmp_t:s0   0 Dec  8 17:17 console.sock
+libguestfs: srw-rw----.  1 root root unconfined_u:object_r:user_tmp_t:s0   0 Dec  8 17:17 guestfsd.sock
+libguestfs: launch libvirt guest
+\x1bc\x1b[?7l\x1b[2J\x1b[0mSeaBIOS (version 1.17.0-10.fc44)
+Machine UUID 39213d54-c639-44c0-ae35-a37e87817e74
+Booting from ROM...
+\x1bc\x1b[?7l\x1b[2J[    0.000000] Linux version 7.3.7-200.fc44.x86_64 (mockbuild@e62fb0483ea749c49910454f01419de6) (gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3), GNU ld version 2.46.1-1.fc44) #1 SMP PREEMPT_DYNAMIC Mon Nov 30 22:44:49 UTC 2026
+[    0.000000] Command line: panic=1 console=ttyS0 edd=off udevtimeout=6000 udev.event-timeout=6000 no_timer_check printk.time=1 cgroup_disable=memory usbcore.nousb cryptomgr.notests tsc=reliable 8250.nr_uarts=1 root=UUID=0eb77089-d133-4b20-8755-524d485949fc selinux=0 guestfs_verbose=1 TERM=xterm-256color
+[    0.000000] x86/CPU: Model not found in latest microcode list
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000004ffdcfff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000004ffdd000-0x000000004fffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x0000000050000000-0x00000000afffffff]
+[    0.000000] BIOS-e820: [mem 0x00000000b0000000-0x00000000bfffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000c0000000-0x00000000fed1bfff]
+[    0.000000] BIOS-e820: [mem 0x00000000fed1c000-0x00000000fed1ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000fed20000-0x00000000feffbfff]
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000ff000000-0x00000000fffbffff]
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] DMI: SMBIOS 2.8 present.
+[    0.000000] DMI: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-10.fc44 06/10/2025
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x4ffdd max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000012] kvm-clock: using sched offset of 3088380573 cycles
+[    0.000033] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000070] tsc: Detected 1804.800 MHz processor
+[    0.004637] last_pfn = 0x4ffdd max_arch_pfn = 0x400000000
+[    0.005163] MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+[    0.005203] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.100335] found SMP MP-table at [mem 0x000f54e0-0x000f54ef]
+[    0.100548] Using GB pages for direct mapping
+[    0.103183] RAMDISK: [mem 0x4f855000-0x4ffcffff]
+[    0.103457] ACPI: Early table checksum verification disabled
+[    0.103481] ACPI: RSDP 0x00000000000F5320 000014 (v00 BOCHS )
+[    0.103538] ACPI: RSDT 0x000000004FFE253F 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.103600] ACPI: FACP 0x000000004FFE236F 0000F4 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.103666] ACPI: DSDT 0x000000004FFE0040 00232F (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.103709] ACPI: FACS 0x000000004FFE0000 000040
+[    0.103745] ACPI: APIC 0x000000004FFE2463 000078 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.103785] ACPI: MCFG 0x000000004FFE24DB 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.103823] ACPI: WAET 0x000000004FFE2517 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.103854] ACPI: Reserving FACP table memory at [mem 0x4ffe236f-0x4ffe2462]
+[    0.103874] ACPI: Reserving DSDT table memory at [mem 0x4ffe0040-0x4ffe236e]
+[    0.103886] ACPI: Reserving FACS table memory at [mem 0x4ffe0000-0x4ffe003f]
+[    0.103895] ACPI: Reserving APIC table memory at [mem 0x4ffe2463-0x4ffe24da]
+[    0.103905] ACPI: Reserving MCFG table memory at [mem 0x4ffe24db-0x4ffe2516]
+[    0.103914] ACPI: Reserving WAET table memory at [mem 0x4ffe2517-0x4ffe253e]
+[    0.107657] No NUMA configuration found
+[    0.107670] Faking a node at [mem 0x0000000000000000-0x000000004ffdcfff]
+[    0.107751] NODE_DATA(0) allocated [mem 0x4f829f80-0x4f854fff]
+[    0.120175] ACPI: PM-Timer IO Port: 0x608
+[    0.120342] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.120890] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.120931] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.120993] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.121010] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.121021] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.121035] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.121089] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.121103] TSC deadline timer available
+[    0.121135] CPU topo: Max. logical packages:   1
+[    0.121148] CPU topo: Max. logical nodes:      1
+[    0.121155] CPU topo: Num. nodes per package:  1
+[    0.121186] CPU topo: Max. logical dies:       1
+[    0.121192] CPU topo: Max. dies per package:   1
+[    0.121241] CPU topo: Max. threads per core:   1
+[    0.121248] CPU topo: Num. cores per package:     1
+[    0.121256] CPU topo: Num. threads per package:   1
+[    0.121263] CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+[    0.121495] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.121733] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.121756] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    0.121778] [gap 0x50000000-0xafffffff] available for PCI devices
+[    0.121793] Booting paravirtualized kernel on KVM
+[    0.121814] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.268227] Zone ranges:
+[    0.268250]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.268290]   DMA32    [mem 0x0000000001000000-0x000000004ffdcfff]
+[    0.268314]   Normal   empty
+[    0.268327]   Device   empty
+[    0.268337] Movable zone start for each node
+[    0.268358] Early memory node ranges
+[    0.268365]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.268383]   node   0: [mem 0x0000000000100000-0x000000004ffdcfff]
+[    0.268401] Initmem setup node 0 [mem 0x0000000000001000-0x000000004ffdcfff]
+[    0.269796] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.270050] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.294595] On node 0, zone DMA32: 35 pages in unavailable ranges
+[    0.294816] setup_percpu: NR_CPUS:8192 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+[    0.297838] percpu: Embedded 85 pages/cpu s225280 r8192 d114688 u2097152
+[    0.298405] kvm-guest: PV spinlocks disabled, single CPU
+[    0.298431] Kernel command line: panic=1 console=ttyS0 edd=off udevtimeout=6000 udev.event-timeout=6000 no_timer_check printk.time=1 cgroup_disable=memory usbcore.nousb cryptomgr.notests tsc=reliable 8250.nr_uarts=1 root=UUID=0eb77089-d133-4b20-8755-524d485949fc selinux=0 guestfs_verbose=1 TERM=xterm-256color
+[    0.300765] cgroup: Disabling memory control group subsystem
+[    0.302108] Unknown kernel command line parameters "edd=off udevtimeout=6000 guestfs_verbose=1", will be passed to user space.
+[    0.302334] random: crng init done
+[    0.302342] printk: log buffer data + meta data: 262144 + 1114112 = 1376256 bytes
+[    0.304612] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.305205] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.305689] Fallback order for Node 0: 0 
+[    0.305721] Built 1 zonelists, mobility grouping on.  Total pages: 327547
+[    0.305735] Policy zone: DMA32
+[    0.308693] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.351863] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.530110] ftrace: allocating 65340 entries in 256 pages
+[    0.530150] ftrace: allocated 256 pages with 1 groups
+[    0.542564] Dynamic Preempt: lazy
+[    0.544201] rcu: Preemptible hierarchical RCU implementation.
+[    0.544213] rcu: \tRCU event tracing is enabled.
+[    0.544221] rcu: \tRCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=1.
+[    0.544244] \tTrampoline variant of Tasks RCU enabled.
+[    0.544249] \tRude variant of Tasks RCU enabled.
+[    0.544255] \tTracing variant of Tasks RCU enabled.
+[    0.544261] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.544272] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.544327] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.544347] RCU Tasks Rude: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.698213] NR_IRQS: 524544, nr_irqs: 256, preallocated irqs: 16
+[    0.699403] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.699493] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.701032] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.702161] Console: colour *CGA 80x25
+[    0.702564] printk: console [ttyS0] enabled
+[    2.312159] ACPI: Core revision 20260408
+[    2.318936] APIC: Switch to symmetric I/O mode setup
+[    2.329586] x2apic enabled
+[    2.337790] APIC: Switched APIC routing to: physical x2apic
+[    2.358401] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x1a03dfe73b3, max_idle_ns: 440795256845 ns
+[    2.379186] Calibrating delay loop (skipped) preset value.. 3609.60 BogoMIPS (lpj=1804800)
+[    2.380138] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    2.380138] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    2.380138] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    2.380138] mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+[    2.380138] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    2.380138] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    2.380138] ITS: Mitigation: Aligned branch/return thunks
+[    2.380138] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    2.380138] Spectre V2 : Spectre v2 / PBRSB-eIBRS: Retire a single CALL on VMEXIT
+[    2.380138] Spectre V2 : Enabling IBPB for BPF
+[    2.380138] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    2.380138] active return thunk: its_return_thunk
+[    2.380138] Spectre V2 : Spectre BHI mitigation: SW BHB clearing on syscall and VM exit
+[    2.380138] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    2.380138] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    2.380138] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    2.380138] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[    2.380138] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[    2.380138] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[    2.380138] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[    2.380138] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    2.380138] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[    2.380138] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[    2.380138] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[    2.380138] x86/fpu: xstate_offset[9]: 2432, xstate_sizes[9]:    8
+[    2.380138] x86/fpu: Enabled xstate features 0x2e7, context size is 2440 bytes, using 'compacted' format.
+[    2.380138] CPA detected W^X violation: 8000000000000123 -> 0000000000000123 range: 0xffffffffc0200000 - 0xffffffffc0200fff PFN 1800
+[    2.380138] pid_max: default: 32768 minimum: 301
+[    2.380138] Yama: becoming mindful.
+[    2.380138] LSM support for eBPF active
+[    2.380138] landlock: Up and running.
+[    2.380138] VFS: Disk quotas dquot_6.6.0
+[    2.380138] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    2.380138] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    2.380138] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    2.380138] VFS: Finished mounting rootfs on nullfs
+[    2.380138] smpboot: CPU0: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz (family: 0x6, model: 0x8c, stepping: 0x1)
+[    2.383042] Performance Events: Icelake events, 
+[    2.383367] core: The event 0x400 is not supported as a normal event.
+[    2.385371] core: The event 0x8000 is not supported as a normal event.
+[    2.386193] core: The event 0x8100 is not supported as a normal event.
+[    2.387174] core: The event 0x8200 is not supported as a normal event.
+[    2.388169] core: The event 0x8300 is not supported as a normal event.
+[    2.389330] full-width counters, Intel PMU driver.
+[    2.390211] ... version:                   2
+[    2.391170] ... bit width:                 48
+[    2.392178] ... generic counters:          8
+[    2.393179] ... generic bitmap:            00000000000000ff
+[    2.394175] ... fixed-purpose counters:    3
+[    2.395186] ... fixed-purpose bitmap:      0000000000000007
+[    2.396175] ... value mask:                0000ffffffffffff
+[    2.397170] ... max period:                00007fffffffffff
+[    2.398176] ... global_ctrl mask:          00000007000000ff
+[    2.400773] signal: max sigframe size: 3632
+[    2.401711] rcu: Hierarchical SRCU implementation.
+[    2.402260] rcu: \tMax phase no-delay instances is 400.
+[    2.442122] smp: Bringing up secondary CPUs ...
+[    2.442313] smp: Brought up 1 node, 1 CPU
+[    2.443269] smpboot: Total of 1 processors activated (3609.60 BogoMIPS)
+[    2.445669] Memory: 1195260K/1310188K available (24811K kernel code, 4820K rwdata, 18996K rodata, 5372K init, 6188K bss, 104472K reserved, 0K cma-reserved)
+[    2.447591] devtmpfs: initialized
+[    2.448725] x86/mm: Memory block size: 128MB
+[    2.454956] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    2.455316] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    2.457083] xor: automatically using best checksumming function   avx       
+[    2.459171] PM: RTC time: 16:17:53, date: 2026-12-08
+[    2.464593] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    2.468049] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    2.468365] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    2.469417] audit: initializing netlink subsys (disabled)
+[    2.471233] audit: type=2000 audit(1796746672.114:1): state=initialized audit_enabled=0 res=1
+[    2.671116] thermal_sys: Registered thermal governor 'fair_share'
+[    2.671167] thermal_sys: Registered thermal governor 'bang_bang'
+[    2.672181] thermal_sys: Registered thermal governor 'step_wise'
+[    2.673174] thermal_sys: Registered thermal governor 'user_space'
+[    2.674335] cpuidle: using governor menu
+[    2.677629] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    2.679621] PCI: ECAM [mem 0xb0000000-0xbfffffff] (base 0xb0000000) for domain 0000 [bus 00-ff]
+[    2.680355] PCI: Using configuration type 1 for base access
+[    2.682305] virt/tdx: TDX not supported by the host platform
+[    2.684604] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    2.700635] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    2.700664] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    2.700689] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    2.700701] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    2.732099] raid6: using avx512x2 recovery algorithm
+[    2.738207] ACPI: Added _OSI(Module Device)
+[    2.738228] ACPI: Added _OSI(Processor Device)
+[    2.738238] ACPI: Added _OSI(Processor Aggregator Device)
+[    2.795607] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    2.819372] ACPI: \_SB_: platform _OSC: OS support mask [006e7eff]
+[    2.822333] ACPI: Interpreter enabled
+[    2.822511] ACPI: PM: (supports S0 S3 S4 S5)
+[    2.822524] ACPI: Using IOAPIC for interrupt routing
+[    2.830647] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    2.830669] PCI: Ignoring E820 reservations for host bridge windows
+[    2.838061] ACPI: Enabled 2 GPEs in block 00 to 3F
+[    2.925049] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    2.925111] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+[    2.932320] acpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug LTR DPC]
+[    2.938896] acpi PNP0A08:00: _OSC: OS now controls [SHPCHotplug PME AER PCIeCapability]
+[    2.945817] PCI host bridge to bus 0000:00
+[    2.945878] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    2.945909] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    2.945925] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    2.945940] pci_bus 0000:00: root bus resource [mem 0x50000000-0xafffffff window]
+[    2.945955] pci_bus 0000:00: root bus resource [mem 0xc0000000-0xfebfffff window]
+[    2.945968] pci_bus 0000:00: root bus resource [mem 0x100000000-0x8ffffffff window]
+[    2.945985] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    2.946003] acpi PNP0A08:00: OS native features: SHPCHotplug+ PCIeHotplug- PME+ AER+ DPC- LTR-
+[    2.959724] pci 0000:00:00.0: [8086:29c0] type 00 class 0x060000 conventional PCI endpoint
+[    2.979421] pci 0000:00:01.0: [1b36:000c] type 01 class 0x060400 PCIe Root Port
+[    2.998593] pci 0000:00:01.0: BAR 0 [mem 0xfe200000-0xfe200fff]
+[    2.998864] pci 0000:00:01.0: PCI bridge to [bus 01]
+[    3.005502] pci 0000:00:01.0:   bridge window [mem 0xfe000000-0xfe1fffff]
+[    3.008517] pci 0000:00:01.0:   bridge window [mem 0xfea00000-0xfebfffff 64bit pref]
+[    3.014525] pci 0000:00:01.0: enabling Extended Tags
+[    3.045404] pci 0000:00:01.1: [1b36:000c] type 01 class 0x060400 PCIe Root Port
+[    3.064277] pci 0000:00:01.1: BAR 0 [mem 0xfe201000-0xfe201fff]
+[    3.068388] pci 0000:00:01.1: PCI bridge to [bus 02]
+[    3.068811] pci 0000:00:01.1:   bridge window [mem 0xfde00000-0xfdffffff]
+[    3.072542] pci 0000:00:01.1:   bridge window [mem 0xfe800000-0xfe9fffff 64bit pref]
+[    3.080360] pci 0000:00:01.1: enabling Extended Tags
+[    3.108295] pci 0000:00:01.2: [1b36:000c] type 01 class 0x060400 PCIe Root Port
+[    3.124379] pci 0000:00:01.2: BAR 0 [mem 0xfe202000-0xfe202fff]
+[    3.128222] pci 0000:00:01.2: PCI bridge to [bus 03]
+[    3.128650] pci 0000:00:01.2:   bridge window [mem 0xfdc00000-0xfddfffff]
+[    3.134903] pci 0000:00:01.2:   bridge window [mem 0xfe600000-0xfe7fffff 64bit pref]
+[    3.140806] pci 0000:00:01.2: enabling Extended Tags
+[    3.169098] pci 0000:00:01.3: [1b36:000c] type 01 class 0x060400 PCIe Root Port
+[    3.190195] pci 0000:00:01.3: BAR 0 [mem 0xfe203000-0xfe203fff]
+[    3.190584] pci 0000:00:01.3: PCI bridge to [bus 04]
+[    3.190994] pci 0000:00:01.3:   bridge window [mem 0xfda00000-0xfdbfffff]
+[    3.202493] pci 0000:00:01.3:   bridge window [mem 0xfe400000-0xfe5fffff 64bit pref]
+[    3.206356] pci 0000:00:01.3: enabling Extended Tags
+[    3.241209] pci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI endpoint
+[    3.254085] pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO
+[    3.263926] pci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
+[    3.280078] pci 0000:00:1f.2: BAR 4 [io  0xc040-0xc05f]
+[    3.283193] pci 0000:00:1f.2: BAR 5 [mem 0xfe204000-0xfe204fff]
+[    3.294456] pci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI endpoint
+[    3.318897] pci 0000:00:1f.3: BAR 4 [io  0x0700-0x073f]
+[    3.340580] acpiphp: Slot [0] registered
+[    3.345682] pci 0000:01:00.0: [1af4:1048] type 00 class 0x010000 PCIe Endpoint
+[    3.364368] pci 0000:01:00.0: BAR 1 [mem 0xfe000000-0xfe000fff]
+[    3.364706] pci 0000:01:00.0: BAR 4 [mem 0xfea00000-0xfea03fff 64bit pref]
+[    3.371298] pci 0000:01:00.0: enabling Extended Tags
+[    3.430536] pci 0000:00:01.0: PCI bridge to [bus 01]
+[    3.449289] acpiphp: Slot [0-2] registered
+[    3.457137] pci 0000:02:00.0: [1af4:1043] type 00 class 0x078000 PCIe Endpoint
+[    3.477577] pci 0000:02:00.0: BAR 1 [mem 0xfde00000-0xfde00fff]
+[    3.481289] pci 0000:02:00.0: BAR 4 [mem 0xfe800000-0xfe803fff 64bit pref]
+[    3.481856] pci 0000:02:00.0: enabling Extended Tags
+[    3.546768] pci 0000:00:01.1: PCI bridge to [bus 02]
+[    3.562867] acpiphp: Slot [0-3] registered
+[    3.574566] pci 0000:03:00.0: [1af4:1044] type 00 class 0x00ff00 PCIe Endpoint
+[    3.590138] pci 0000:03:00.0: BAR 1 [mem 0xfdc00000-0xfdc00fff]
+[    3.594700] pci 0000:03:00.0: BAR 4 [mem 0xfe600000-0xfe603fff 64bit pref]
+[    3.601518] pci 0000:03:00.0: enabling Extended Tags
+[    3.663844] pci 0000:00:01.2: PCI bridge to [bus 03]
+[    3.675081] acpiphp: Slot [0-4] registered
+[    3.682588] pci 0000:00:01.3: PCI bridge to [bus 04]
+[    3.799874] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    3.806010] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    3.810233] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    3.816314] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    3.821288] ACPI: PCI: Interrupt link LNKE configured for IRQ 10
+[    3.828066] ACPI: PCI: Interrupt link LNKF configured for IRQ 10
+[    3.832429] ACPI: PCI: Interrupt link LNKG configured for IRQ 11
+[    3.840627] ACPI: PCI: Interrupt link LNKH configured for IRQ 11
+[    3.841138] ACPI: PCI: Interrupt link GSIA configured for IRQ 16
+[    3.843349] ACPI: PCI: Interrupt link GSIB configured for IRQ 17
+[    3.843447] ACPI: PCI: Interrupt link GSIC configured for IRQ 18
+[    3.843564] ACPI: PCI: Interrupt link GSID configured for IRQ 19
+[    3.843791] ACPI: PCI: Interrupt link GSIE configured for IRQ 20
+[    3.843899] ACPI: PCI: Interrupt link GSIF configured for IRQ 21
+[    3.843983] ACPI: PCI: Interrupt link GSIG configured for IRQ 22
+[    3.844063] ACPI: PCI: Interrupt link GSIH configured for IRQ 23
+[    3.867228] iommu: Default domain type: Translated
+[    3.867260] iommu: DMA domain TLB invalidation policy: lazy mode
+[    3.871434] SCSI subsystem initialized
+[    3.878843] usbcore: USB support disabled
+[    3.880505] pps_core: LinuxPPS API ver. 1 registered
+[    3.880528] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    3.880574] PTP clock support registered
+[    3.886301] EDAC MC: Ver: 3.0.0
+[    3.903063] NetLabel: Initializing
+[    3.903081] NetLabel:  domain hash size = 128
+[    3.903092] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    3.910314] NetLabel:  unlabeled traffic allowed by default
+[    3.910363] mctp: management component transport protocol core
+[    3.910370] NET: Registered PF_MCTP protocol family
+[    3.910465] PCI: Using ACPI for IRQ routing
+[    4.746839] e820: register RAM buffer resource [mem 0x0009fc00-0x0009ffff]
+[    4.746982] e820: register RAM buffer resource [mem 0x4ffdd000-0x4fffffff]
+[    4.749656] vgaarb: loaded
+[    4.752314] clocksource: Switched to clocksource kvm-clock
+[    4.771078] acpi PNP0C01:00: Reserved [mem 0xb0000000-0xbfffffff]
+[    4.771245] pnp: PnP ACPI init
+[    4.790351] pnp: PnP ACPI: found 3 devices
+[    4.816823] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    4.817504] NET: Registered PF_INET protocol family
+[    4.840347] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    4.861924] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    4.862115] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    4.862298] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    4.908375] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    4.920245] TCP: Hash tables configured (established 16384 bind 16384)
+[    4.930953] MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
+[    4.931230] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    4.953726] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    4.953808] NET: Registered PF_XDP protocol family
+[    4.953887] pci 0000:00:01.0: bridge window [io  0x1000-0x0fff] to [bus 01] add_size 1000
+[    4.953951] pci 0000:00:01.1: bridge window [io  0x1000-0x0fff] to [bus 02] add_size 1000
+[    4.954005] pci 0000:00:01.2: bridge window [io  0x1000-0x0fff] to [bus 03] add_size 1000
+[    4.954024] pci 0000:00:01.3: bridge window [io  0x1000-0x0fff] to [bus 04] add_size 1000
+[    4.954096] pci 0000:00:01.0: bridge window [io  0x1000-0x1fff]: assigned
+[    4.954137] pci 0000:00:01.1: bridge window [io  0x2000-0x2fff]: assigned
+[    4.954165] pci 0000:00:01.2: bridge window [io  0x3000-0x3fff]: assigned
+[    4.954182] pci 0000:00:01.3: bridge window [io  0x4000-0x4fff]: assigned
+[    4.954210] pci 0000:00:01.0: PCI bridge to [bus 01]
+[    4.954346] pci 0000:00:01.0:   bridge window [io  0x1000-0x1fff]
+[    5.106698] pci 0000:00:01.0:   bridge window [mem 0xfe000000-0xfe1fffff]
+[    5.125720] pci 0000:00:01.0:   bridge window [mem 0xfea00000-0xfebfffff 64bit pref]
+[    5.151185] pci 0000:00:01.1: PCI bridge to [bus 02]
+[    5.159726] pci 0000:00:01.1:   bridge window [io  0x2000-0x2fff]
+[    5.178885] pci 0000:00:01.1:   bridge window [mem 0xfde00000-0xfdffffff]
+[    5.195312] pci 0000:00:01.1:   bridge window [mem 0xfe800000-0xfe9fffff 64bit pref]
+[    5.218516] pci 0000:00:01.2: PCI bridge to [bus 03]
+[    5.226094] pci 0000:00:01.2:   bridge window [io  0x3000-0x3fff]
+[    5.247352] pci 0000:00:01.2:   bridge window [mem 0xfdc00000-0xfddfffff]
+[    5.264796] pci 0000:00:01.2:   bridge window [mem 0xfe600000-0xfe7fffff 64bit pref]
+[    5.288946] pci 0000:00:01.3: PCI bridge to [bus 04]
+[    5.297255] pci 0000:00:01.3:   bridge window [io  0x4000-0x4fff]
+[    5.317739] pci 0000:00:01.3:   bridge window [mem 0xfda00000-0xfdbfffff]
+[    5.334709] pci 0000:00:01.3:   bridge window [mem 0xfe400000-0xfe5fffff 64bit pref]
+[    5.359976] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    5.360021] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    5.360039] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    5.360055] pci_bus 0000:00: resource 7 [mem 0x50000000-0xafffffff window]
+[    5.360070] pci_bus 0000:00: resource 8 [mem 0xc0000000-0xfebfffff window]
+[    5.360084] pci_bus 0000:00: resource 9 [mem 0x100000000-0x8ffffffff window]
+[    5.360099] pci_bus 0000:01: resource 0 [io  0x1000-0x1fff]
+[    5.360112] pci_bus 0000:01: resource 1 [mem 0xfe000000-0xfe1fffff]
+[    5.360126] pci_bus 0000:01: resource 2 [mem 0xfea00000-0xfebfffff 64bit pref]
+[    5.360143] pci_bus 0000:02: resource 0 [io  0x2000-0x2fff]
+[    5.360156] pci_bus 0000:02: resource 1 [mem 0xfde00000-0xfdffffff]
+[    5.360169] pci_bus 0000:02: resource 2 [mem 0xfe800000-0xfe9fffff 64bit pref]
+[    5.360183] pci_bus 0000:03: resource 0 [io  0x3000-0x3fff]
+[    5.360195] pci_bus 0000:03: resource 1 [mem 0xfdc00000-0xfddfffff]
+[    5.360208] pci_bus 0000:03: resource 2 [mem 0xfe600000-0xfe7fffff 64bit pref]
+[    5.360222] pci_bus 0000:04: resource 0 [io  0x4000-0x4fff]
+[    5.360234] pci_bus 0000:04: resource 1 [mem 0xfda00000-0xfdbfffff]
+[    5.360247] pci_bus 0000:04: resource 2 [mem 0xfe400000-0xfe5fffff 64bit pref]
+[    5.544821] PCI: CLS 0 bytes, default 64
+[    5.553443] Trying to unpack rootfs image as initramfs...
+[    5.572840] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x1a03dfe73b3, max_idle_ns: 440795256845 ns
+[    5.603106] Initialise system trusted keyrings
+[    5.603240] Key type blacklist registered
+[    5.618485] workingset: timestamp_bits=36 (anon: 31) max_order=19 bucket_order=0 (anon: 0)
+[    5.641392] integrity: Platform Keyring initialized
+[    5.641444] integrity: Machine keyring initialized
+[    5.661458] cryptd: max_cpu_qlen set to 1000
+[    5.747141] Freeing initrd memory: 7660K
+[    5.870275] NET: Registered PF_ALG protocol family
+[    5.870384] Key type asymmetric registered
+[    5.870396] Asymmetric key parser 'x509' registered
+[    5.893279] alg: self-tests disabled
+[    5.902441] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)
+[    5.921645] io scheduler mq-deadline registered
+[    5.921881] io scheduler kyber registered
+[    5.922041] io scheduler bfq registered
+[    5.944372] raid6: skipped pq benchmark and selected avx512x4
+[    5.954893] atomic64_test: passed for x86-64 platform with CX8 and with SSE
+[    5.972282] ACPI: \_SB_.GSIF: Enabled at IRQ 21
+[    5.999001] pcieport 0000:00:01.0: PME: Signaling with IRQ 24
+[    6.011431] pcieport 0000:00:01.0: AER: enabled with IRQ 24
+[    6.051190] pcieport 0000:00:01.1: PME: Signaling with IRQ 25
+[    6.063338] pcieport 0000:00:01.1: AER: enabled with IRQ 25
+[    6.098067] pcieport 0000:00:01.2: PME: Signaling with IRQ 26
+[    6.112802] pcieport 0000:00:01.2: AER: enabled with IRQ 26
+[    6.146152] pcieport 0000:00:01.3: PME: Signaling with IRQ 27
+[    6.158853] pcieport 0000:00:01.3: AER: enabled with IRQ 27
+[    6.176033] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    6.176464] ACPI: button: Power Button [PWRF]
+[    6.247849] Serial: 8250/16550 driver, 1 ports, IRQ sharing enabled
+[    6.260048] 00:00: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    6.364072] Non-volatile memory driver v1.3
+[    6.380277] ACPI: bus type drm_connector registered
+[    6.394366] ACPI: \_SB_.GSIA: Enabled at IRQ 16
+[    6.409598] ahci 0000:00:1f.2: AHCI vers 0001.0000, 32 command slots, 1.5 Gbps, SATA mode
+[    6.409641] ahci 0000:00:1f.2: 6/6 ports implemented (port mask 0x3f)
+[    6.431433] ahci 0000:00:1f.2: flags: 64bit ncq only 
+[    6.449099] scsi host0: ahci
+[    6.455127] scsi host1: ahci
+[    6.461166] scsi host2: ahci
+[    6.469940] scsi host3: ahci
+[    6.478255] scsi host4: ahci
+[    6.485355] scsi host5: ahci
+[    6.490475] ata1: SATA max UDMA/133 abar m4096@0xfe204000 port 0xfe204100 irq 32 lpm-pol 1
+[    6.490636] ata2: SATA max UDMA/133 abar m4096@0xfe204000 port 0xfe204180 irq 32 lpm-pol 1
+[    6.521762] ata3: SATA max UDMA/133 abar m4096@0xfe204000 port 0xfe204200 irq 32 lpm-pol 1
+[    6.521840] ata4: SATA max UDMA/133 abar m4096@0xfe204000 port 0xfe204280 irq 32 lpm-pol 1
+[    6.521900] ata5: SATA max UDMA/133 abar m4096@0xfe204000 port 0xfe204300 irq 32 lpm-pol 1
+[    6.521959] ata6: SATA max UDMA/133 abar m4096@0xfe204000 port 0xfe204380 irq 32 lpm-pol 1
+[    6.575311] CAN device driver interface
+[    6.581991] usbserial: usb_serial_init - registering generic driver failed
+[    6.582333] usbserial: usb_serial_init - returning with error -19
+[    6.607239] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    6.615876] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    6.615944] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    6.617211] mousedev: PS/2 mouse device common for all mice
+[    6.620184] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    6.623739] rtc_cmos PNP0B00:00: RTC can wake from S4
+[    6.696939] input: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input4
+[    6.699300] input: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input3
+[    6.731387] rtc_cmos PNP0B00:00: registered as rtc0
+[    6.738923] rtc_cmos PNP0B00:00: setting system clock to 2026-12-08T16:17:59 UTC (1796746679)
+[    6.739475] rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram
+[    6.760893] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    6.760954] device-mapper: uevent: version 1.0.3
+[    6.761341] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    6.802331] intel_pstate: CPU model not supported
+[    6.812113] hid: raw HID events driver (C) Jiri Kosina
+[    6.821300] drop_monitor: Initializing network drop monitor service
+[    6.832533] Initializing XFRM netlink socket
+[    6.840102] NET: Registered PF_INET6 protocol family
+[    6.852531] Segment Routing with IPv6
+[    6.852548] RPL Segment Routing with IPv6
+[    6.864782] In-situ OAM (IOAM) with IPv6
+[    6.865009] mip6: Mobile IPv6
+[    6.865036] NET: Registered PF_PACKET protocol family
+[    6.865050] can: controller area network core
+[    6.865162] NET: Registered PF_CAN protocol family
+[    6.885270] ata2: SATA link down (SStatus 0 SControl 300)
+[    6.887045] ata3: SATA link down (SStatus 0 SControl 300)
+[    6.909866] ata5: SATA link down (SStatus 0 SControl 300)
+[    6.911357] ata6: SATA link down (SStatus 0 SControl 300)
+[    6.913357] ata4: SATA link down (SStatus 0 SControl 300)
+[    6.914990] ata1: SATA link down (SStatus 0 SControl 300)
+[    6.959290] IPI shorthand broadcast: enabled
+[    6.999911] sched_clock: Marking stable (5320026770, 1679649208)->(9715200597, -2715524619)
+[    7.015138] registered taskstats version 1
+[    7.024343] Loading compiled-in X.509 certificates
+[    7.045795] Loaded X.509 cert 'Fedora kernel signing key: e2c400e8244b413a8f47b5ece880f4ff431c93db'
+[    7.084242] Loaded X.509 cert 'Fedora IMA CA: a8a00c31663f853f9c6ff2564872e378af026b28'
+[    7.154103] Demotion targets for Node 0: null
+[    7.154239] page_owner is disabled
+[    7.154494] Key type .fscrypt registered
+[    7.154504] Key type fscrypt-provisioning registered
+[    7.184031] Btrfs loaded, zoned=yes, fsverity=yes
+[    7.184389] Key type big_key registered
+[    7.197477] Key type encrypted registered
+[    7.197518] ima: No TPM chip found, activating TPM-bypass!
+[    7.197546] Loading compiled-in module X.509 certificates
+[    7.224612] Loaded X.509 cert 'Fedora kernel signing key: e2c400e8244b413a8f47b5ece880f4ff431c93db'
+[    7.237371] ima: Allocated hash algorithm: sha256
+[    7.245409] ima: No architecture policies found
+[    7.252503] evm: Initialising EVM extended attributes:
+[    7.252514] evm: security.selinux
+[    7.252525] evm: security.SMACK64 (disabled)
+[    7.252533] evm: security.SMACK64EXEC (disabled)
+[    7.252541] evm: security.SMACK64TRANSMUTE (disabled)
+[    7.252547] evm: security.SMACK64MMAP (disabled)
+[    7.252553] evm: security.apparmor (disabled)
+[    7.252617] evm: security.ima
+[    7.252624] evm: security.capability
+[    7.252631] evm: HMAC attrs: 0x1
+[    7.330322] PM:   Magic number: 6:56:287
+[    7.330498] tty tty20: hash matches
+[    7.343916] RAS: Correctable Errors collector initialized.
+[    7.355134] clk: Disabling unused clocks
+[    7.355159] PM: genpd: Disabling unused power domains
+[    7.700513] Freeing unused decrypted memory: 2028K
+[    7.713539] Freeing unused kernel image (initmem) memory: 5372K
+[    7.720145] Write protecting the kernel read-only data: 47104k
+[    7.734215] Freeing unused kernel image (text/rodata gap) memory: 1812K
+[    7.746197] Freeing unused kernel image (rodata/data gap) memory: 1484K
+[    7.951256] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    7.951390] Run /init as init process
+supermin: mounting /proc
+supermin: ext2 mini initrd starting up: 5.3.5 dietlibc
+supermin: cmdline: panic=1 console=ttyS0 edd=off udevtimeout=6000 udev.event-timeout=6000 no_timer_check printk.time=1 cgroup_disable=memory usbcore.nousb cryptomgr.notests tsc=reliable 8250.nr_uarts=1 root=UUID=0eb77089-d133-4b20-8755-524d485949fc selinux=0 guestfs_verbose=1 TERM=xterm-256color
+supermin: uptime: 6.34 0.00
+supermin: mounting /sys
+supermin: internal insmod crc32-cryptoapi.ko
+[    8.034547] PKCS7: Waived invalid module sig (has authattrs)
+supermin: internal insmod libnvdimm.ko
+supermin: internal insmod nfit.ko
+supermin: internal insmod rfkill.ko
+supermin: internal insmod bluetooth.ko
+[    8.792456] Bluetooth: Core ver 2.22
+[    8.792559] NET: Registered PF_BLUETOOTH protocol family
+[    8.792572] Bluetooth: HCI device and connection manager initialized
+[    8.792641] Bluetooth: HCI socket layer initialized
+[    8.814546] Bluetooth: L2CAP socket layer initialized
+[    8.820121] Bluetooth: SCO socket layer initialized
+supermin: internal insmod virtio_bt.ko
+supermin: internal insmod crypto_engine.ko
+supermin: internal insmod virtio_crypto.ko
+supermin: internal insmod virtio_can.ko
+supermin: internal insmod failover.ko
+supermin: internal insmod net_failover.ko
+supermin: internal insmod virtio_net.ko
+supermin: internal insmod nd_pmem.ko
+supermin: internal insmod virtio_scsi.ko
+[    9.020376] virtio_scsi virtio0: 1/0/0 default/read/poll queues
+[    9.036784] scsi host6: Virtio SCSI HBA
+[    9.049316] scsi 6:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+[    9.064018] scsi 6:0:1:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+[    9.216325] sd 6:0:0:0: Power-on or device reset occurred
+[    9.216391] sd 6:0:0:0: Attached scsi generic sg0 type 0
+[    9.229563] sd 6:0:0:0: [sda] 67108864 512-byte logical blocks: (34.4 GB/32.0 GiB)
+[    9.238104] sd 6:0:0:0: [sda] Write Protect is off
+[    9.244974] sd 6:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    9.245066] sd 6:0:1:0: Attached scsi generic sg1 type 0
+[    9.245141] sd 6:0:1:0: Power-on or device reset occurred
+[    9.255045] sd 6:0:1:0: [sdb] 8388608 512-byte logical blocks: (4.29 GB/4.00 GiB)
+[    9.255549] sd 6:0:1:0: [sdb] Write Protect is off
+[    9.270090] sd 6:0:1:0: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    9.308206] sd 6:0:1:0: [sdb] Attached SCSI disk
+[    9.327800]  sda: sda1 sda2 sda3
+[    9.333532] sd 6:0:0:0: [sda] Attached SCSI disk
+supermin: internal insmod iommufd.ko
+supermin: internal insmod vfio.ko
+[    9.418024] VFIO - User Level meta-driver version: 0.3
+supermin: internal insmod irqbypass.ko
+supermin: internal insmod vfio-pci-core.ko
+supermin: internal insmod virtio-vfio-pci.ko
+supermin: internal insmod virtio_balloon.ko
+supermin: internal insmod virtio_dma_buf.ko
+supermin: internal insmod virtio_input.ko
+supermin: internal insmod virtio_mem.ko
+supermin: internal insmod virtio_mmio.ko
+supermin: internal insmod virtio_rtc.ko
+supermin: internal insmod vdpa.ko
+supermin: internal insmod virtio_vdpa.ko
+supermin: internal insmod fuse.ko
+[    9.746874] fuse: init (API version 7.46)
+supermin: internal insmod virtiofs.ko
+supermin: internal insmod crc-itu-t.ko
+supermin: internal insmod crc7.ko
+supermin: internal insmod crc8.ko
+supermin: internal insmod soundcore.ko
+supermin: internal insmod snd.ko
+supermin: internal insmod snd-timer.ko
+supermin: internal insmod snd-pcm.ko
+supermin: internal insmod virtio_snd.ko
+supermin: picked 8:16 as root device
+supermin: creating /dev/root as block special 8:16
+supermin: mounting new root on /root
+[   10.025835] EXT4-fs (sdb): mounting ext2 file system using the ext4 subsystem
+supermin: deleting initramfs files[   10.043944] EXT4-fs (sdb): mounted filesystem 0eb77089-d133-4b20-8755-524d485949fc r/w without journal. Quota mode: none.
+
+supermin: chroot
+Starting /init script ...
+/init: [[ panic=1 console=ttyS0 edd=off udevtimeout=6000 udev.event-timeout=6000 no_timer_check printk.time=1 cgroup_disable=memory usbcore.nousb cryptomgr.notests tsc=reliable 8250.nr_uarts=1 root=UUID=0eb77089-d133-4b20-8755-524d485949fc selinux=0 guestfs_verbose=1 TERM=xterm-256color == *guestfs_network=1* ]]
+/init: [[ panic=1 console=ttyS0 edd=off udevtimeout=6000 udev.event-timeout=6000 no_timer_check printk.time=1 cgroup_disable=memory usbcore.nousb cryptomgr.notests tsc=reliable 8250.nr_uarts=1 root=UUID=0eb77089-d133-4b20-8755-524d485949fc selinux=0 guestfs_verbose=1 TERM=xterm-256color == *guestfs_rescue=1* ]]
+/init: [[ panic=1 console=ttyS0 edd=off udevtimeout=6000 udev.event-timeout=6000 no_timer_check printk.time=1 cgroup_disable=memory usbcore.nousb cryptomgr.notests tsc=reliable 8250.nr_uarts=1 root=UUID=0eb77089-d133-4b20-8755-524d485949fc selinux=0 guestfs_verbose=1 TERM=xterm-256color == *guestfs_noreboot=1* ]]
+/init: [[ panic=1 console=ttyS0 edd=off udevtimeout=6000 udev.event-timeout=6000 no_timer_check printk.time=1 cgroup_disable=memory usbcore.nousb cryptomgr.notests tsc=reliable 8250.nr_uarts=1 root=UUID=0eb77089-d133-4b20-8755-524d485949fc selinux=0 guestfs_verbose=1 TERM=xterm-256color == *guestfs_boot_analysis=1* ]]
+/init: mkdir -p /dev/pts /dev/shm
+/init: mount -t devpts /dev/pts /dev/pts
+/init: mount -t tmpfs -o mode=1777 shmfs /dev/shm
+/init: mkdir -p /sysroot
+/init: test -f /etc/fedora-release
+/init: test -f /etc/os-release
+/init: test -L /usr/sbin
+/init: mkdir -p /run
+/init: mount -t tmpfs -o nosuid,size=20%,mode=0755 tmpfs /run
+/init: mkdir -p /run/lock
+/init: ln -s ../run/lock /var/lock
+/init: [[ panic=1 console=ttyS0 edd=off udevtimeout=6000 udev.event-timeout=6000 no_timer_check printk.time=1 cgroup_disable=memory usbcore.nousb cryptomgr.notests tsc=reliable 8250.nr_uarts=1 root=UUID=0eb77089-d133-4b20-8755-524d485949fc selinux=0 guestfs_verbose=1 TERM=xterm-256color == *selinux=1* ]]
+/init: test -e /etc/mtab
+/init: test -d /etc/crypto-policies/back-ends
+/init: test -f /etc/crypto-policies/back-ends/opensslcnf.config
+/init: test -f /usr/share/crypto-policies/DEFAULT/opensslcnf.txt
+/init: ln -sf /usr/share/crypto-policies/DEFAULT/opensslcnf.txt /etc/crypto-policies/back-ends/opensslcnf.config
+/init: mkdir -p /run/tmpfiles.d
+/init: kmod static-nodes --format=tmpfiles --output=/run/tmpfiles.d/kmod.conf
+//init: dd if=/dev/urandom bs=16 count=1 status=none
+//init: od -x -A n
+/init: machine_id=' c795 06cf 07fa 99b9 828c 9866 3e77 30f0'
+/init: echo c79506cf07fa99b9828c98663e7730f0
+/init: systemd-tmpfiles --prefix=/dev --prefix=/run --prefix=/var/run --create --boot
+\x1b[0;1;31m/usr/lib/tmpfiles.d/systemd.conf:22: Failed to resolve group 'systemd-journal': Unknown group\x1b[0m
+\x1b[0;1;31m/usr/lib/tmpfiles.d/systemd.conf:23: Failed to resolve group 'systemd-journal': Unknown group\x1b[0m
+\x1b[0;1;38:5:185mFailed to parse ACL "default:group:tss:rwx", ignoring: Invalid argument\x1b[0m
+\x1b[0;1;31m/usr/lib/tmpfiles.d/tpm2-tss-fapi.conf:4: Failed to resolve user 'tss': Unknown user\x1b[0m
+\x1b[0;1;38:5:185mFailed to parse ACL "default:group:tss:rwx", ignoring: Invalid argument\x1b[0m
+/init: echo 1048576
+/init: for f in /lib/systemd/systemd-udevd /usr/lib/systemd/systemd-udevd /sbin/udevd /lib/udev/udevd /usr/lib/udev/udevd
+/init: '[' -x /lib/systemd/systemd-udevd ']'
+/init: UDEVD=/lib/systemd/systemd-udevd
+/init: break
+/init: '[' -z /lib/systemd/systemd-udevd ']'
+/init: /lib/systemd/systemd-udevd --daemon
+Starting systemd-udevd version 259.10-1.fc44
+/init: udevadm trigger
+/init: udevadm settle --timeout=600
+/init: shopt -s nullglob
+/init: for f in /sys/block/sd*/device/timeout
+/init: echo 300
+/init: for f in /sys/block/sd*/device/timeout
+/init: echo 300
+/init: shopt -u nullglob
+/init: ip addr add 127.0.0.1/8 brd + dev lo scope host
+/init: ip link set dev lo up
+/init: test '' = 1
+/init: mdadm -As --auto=yes --no-degraded
+mdadm: No arrays found in config file or automatically
+/init: mkdir -p /tmp/lvm
+/init: touch /tmp/lvm/lvm.conf
+/init: command -v lvmdevices
+/sbin/lvmdevices
+/init: printf 'devices {\n'
+/init: printf '\tuse_devicesfile = 0\n'
+/init: printf '}\n'
+/init: LVM_SYSTEM_DIR=/tmp/lvm
+/init: export LVM_SYSTEM_DIR
+/init: lvmetad
+/init: line 166: lvmetad: command not found
+/init: modprobe dm_mod
+/init: lvm pvscan --cache --activate ay
+  pvscan[215] PV /dev/sda3 online, VG cs is complete.
+  pvscan[215] VG cs run autoactivation.
+  2 logical volume(s) in volume group "cs" now active
+/init: mdadm -As --auto=yes --run
+mdadm: No arrays found in config file or automatically
+/init: ldmtool create all
+[]
+/init: test 1 = 1
+/init: test '' '!=' 1
+/init: uname -a
+Linux (none) 7.3.7-200.fc44.x86_64 #1 SMP PREEMPT_DYNAMIC Mon Nov 30 22:44:49 UTC 2026 x86_64 GNU/Linux
+/init: ls -lR /dev
+/dev:
+total 0
+crw-r--r-- 1 root root   10, 235 Dec  8 16:18 autofs
+drwxr-xr-x 2 root root       180 Dec  8 16:18 block
+drwxr-xr-x 2 root root        80 Dec  8 16:18 bsg
+crw------- 1 root root   10, 234 Dec  8 16:18 btrfs-control
+drwxr-xr-x 2 root root      2380 Dec  8 16:18 char
+crw------- 1 root root    5,   1 Dec  8 16:18 console
+drwxr-xr-x 3 root root        60 Dec  8 16:17 cpu
+crw------- 1 root root   10, 259 Dec  8 16:18 cpu_dma_latency
+crw------- 1 root root   10, 260 Dec  8 16:18 cpu_wakeup_latency
+drwxr-xr-x 2 root root        80 Dec  8 16:18 cs
+crw------- 1 root root   10, 203 Dec  8 16:18 cuse
+drwxr-xr-x 7 root root       140 Dec  8 16:18 disk
+brw-rw---- 1 root disk  252,   0 Dec  8 16:18 dm-0
+brw-rw---- 1 root disk  252,   1 Dec  8 16:18 dm-1
+drwxr-xr-x 2 root root        60 Dec  8 16:17 dma_heap
+lrwxrwxrwx 1 root root        13 Dec  8 16:18 fd -> /proc/self/fd
+crw-rw-rw- 1 root root    1,   7 Dec  8 16:18 full
+crw-rw-rw- 1 root root   10, 229 Dec  8 16:18 fuse
+crw------- 1 root root   10, 228 Dec  8 16:18 hpet
+crw------- 1 root root   10, 183 Dec  8 16:18 hwrng
+drwxr-xr-x 3 root root       200 Dec  8 16:18 input
+crw-rw---- 1 root root   10, 261 Dec  8 16:18 iommu
+crw-r--r-- 1 root root    1,  11 Dec  8 16:18 kmsg
+crw-rw---- 1 root disk   10, 237 Dec  8 16:18 loop-control
+drwxr-xr-x 2 root root       100 Dec  8 16:18 mapper
+crw------- 1 root root   10, 227 Dec  8 16:18 mcelog
+crw------- 1 root root    1,   1 Dec  8 16:18 mem
+drwxr-xr-x 2 root root        60 Dec  8 16:18 net
+crw-rw-rw- 1 root root    1,   3 Dec  8 16:18 null
+crw------- 1 root root   10, 144 Dec  8 16:18 nvram
+crw------- 1 root root    1,   4 Dec  8 16:18 port
+crw------- 1 root root  108,   0 Dec  8 16:18 ppp
+crw-rw-rw- 1 root root    5,   2 Dec  8 16:18 ptmx
+drwxr-xr-x 2 root root         0 Dec  8 16:18 pts
+crw-rw-rw- 1 root root    1,   8 Dec  8 16:18 random
+crw------- 1 root root   10, 242 Dec  8 16:18 rfkill
+lrwxrwxrwx 1 root root         4 Dec  8 16:18 rtc -> rtc0
+crw-rw---- 1 root clock 249,   0 Dec  8 16:18 rtc0
+brw------- 1 root root    8,   0 Dec  8 16:18 sda
+brw------- 1 root root    8,   1 Dec  8 16:18 sda1
+brw------- 1 root root    8,   2 Dec  8 16:18 sda2
+brw------- 1 root root    8,   3 Dec  8 16:18 sda3
+brw------- 1 root root    8,  16 Dec  8 16:18 sdb
+crw------- 1 root root   21,   0 Dec  8 16:18 sg0
+crw------- 1 root root   21,   1 Dec  8 16:18 sg1
+drwxrwxrwt 2 root root        40 Dec  8 16:18 shm
+crw------- 1 root root   10, 231 Dec  8 16:18 snapshot
+drwxr-xr-x 2 root root        80 Dec  8 16:18 snd
+crw-rw-rw- 1 root root    5,   0 Dec  8 16:18 tty
+crw------- 1 root root    4,   0 Dec  8 16:18 tty0
+crw------- 1 root root    4,   1 Dec  8 16:18 tty1
+crw------- 1 root root    4,  10 Dec  8 16:18 tty10
+crw------- 1 root root    4,  11 Dec  8 16:18 tty11
+crw------- 1 root root    4,  12 Dec  8 16:18 tty12
+crw------- 1 root root    4,  13 Dec  8 16:18 tty13
+crw------- 1 root root    4,  14 Dec  8 16:18 tty14
+crw------- 1 root root    4,  15 Dec  8 16:18 tty15
+crw------- 1 root root    4,  16 Dec  8 16:18 tty16
+crw------- 1 root root    4,  17 Dec  8 16:18 tty17
+crw------- 1 root root    4,  18 Dec  8 16:18 tty18
+crw------- 1 root root    4,  19 Dec  8 16:18 tty19
+crw------- 1 root root    4,   2 Dec  8 16:18 tty2
+crw------- 1 root root    4,  20 Dec  8 16:18 tty20
+crw------- 1 root root    4,  21 Dec  8 16:18 tty21
+crw------- 1 root root    4,  22 Dec  8 16:18 tty22
+crw------- 1 root root    4,  23 Dec  8 16:18 tty23
+crw------- 1 root root    4,  24 Dec  8 16:18 tty24
+crw------- 1 root root    4,  25 Dec  8 16:18 tty25
+crw------- 1 root root    4,  26 Dec  8 16:18 tty26
+crw------- 1 root root    4,  27 Dec  8 16:18 tty27
+crw------- 1 root root    4,  28 Dec  8 16:18 tty28
+crw------- 1 root root    4,  29 Dec  8 16:18 tty29
+crw------- 1 root root    4,   3 Dec  8 16:18 tty3
+crw------- 1 root root    4,  30 Dec  8 16:18 tty30
+crw------- 1 root root    4,  31 Dec  8 16:18 tty31
+crw------- 1 root root    4,  32 Dec  8 16:18 tty32
+crw------- 1 root root    4,  33 Dec  8 16:18 tty33
+crw------- 1 root root    4,  34 Dec  8 16:18 tty34
+crw------- 1 root root    4,  35 Dec  8 16:18 tty35
+crw------- 1 root root    4,  36 Dec  8 16:18 tty36
+crw------- 1 root root    4,  37 Dec  8 16:18 tty37
+crw------- 1 root root    4,  38 Dec  8 16:18 tty38
+crw------- 1 root root    4,  39 Dec  8 16:18 tty39
+crw------- 1 root root    4,   4 Dec  8 16:18 tty4
+crw------- 1 root root    4,  40 Dec  8 16:18 tty40
+crw------- 1 root root    4,  41 Dec  8 16:18 tty41
+crw------- 1 root root    4,  42 Dec  8 16:18 tty42
+crw------- 1 root root    4,  43 Dec  8 16:18 tty43
+crw------- 1 root root    4,  44 Dec  8 16:18 tty44
+crw------- 1 root root    4,  45 Dec  8 16:18 tty45
+crw------- 1 root root    4,  46 Dec  8 16:18 tty46
+crw------- 1 root root    4,  47 Dec  8 16:18 tty47
+crw------- 1 root root    4,  48 Dec  8 16:18 tty48
+crw------- 1 root root    4,  49 Dec  8 16:18 tty49
+crw------- 1 root root    4,   5 Dec  8 16:18 tty5
+crw------- 1 root root    4,  50 Dec  8 16:18 tty50
+crw------- 1 root root    4,  51 Dec  8 16:18 tty51
+crw------- 1 root root    4,  52 Dec  8 16:18 tty52
+crw------- 1 root root    4,  53 Dec  8 16:18 tty53
+crw------- 1 root root    4,  54 Dec  8 16:18 tty54
+crw------- 1 root root    4,  55 Dec  8 16:18 tty55
+crw------- 1 root root    4,  56 Dec  8 16:18 tty56
+crw------- 1 root root    4,  57 Dec  8 16:18 tty57
+crw------- 1 root root    4,  58 Dec  8 16:18 tty58
+crw------- 1 root root    4,  59 Dec  8 16:18 tty59
+crw------- 1 root root    4,   6 Dec  8 16:18 tty6
+crw------- 1 root root    4,  60 Dec  8 16:18 tty60
+crw------- 1 root root    4,  61 Dec  8 16:18 tty61
+crw------- 1 root root    4,  62 Dec  8 16:18 tty62
+crw------- 1 root root    4,  63 Dec  8 16:18 tty63
+crw------- 1 root root    4,   7 Dec  8 16:18 tty7
+crw------- 1 root root    4,   8 Dec  8 16:18 tty8
+crw------- 1 root root    4,   9 Dec  8 16:18 tty9
+crw------- 1 root root    4,  64 Dec  8 16:18 ttyS0
+crw------- 1 root root   10, 258 Dec  8 16:18 udmabuf
+crw------- 1 root root   10, 239 Dec  8 16:18 uhid
+crw------- 1 root root   10, 223 Dec  8 16:18 uinput
+crw-rw-rw- 1 root root    1,   9 Dec  8 16:18 urandom
+crw------- 1 root root  242,   0 Dec  8 16:18 usbmon0
+crw------- 1 root root   10, 257 Dec  8 16:18 userfaultfd
+crw------- 1 root root    7,   0 Dec  8 16:18 vcs
+crw------- 1 root root    7,   1 Dec  8 16:18 vcs1
+crw------- 1 root root    7, 128 Dec  8 16:18 vcsa
+crw------- 1 root root    7, 129 Dec  8 16:18 vcsa1
+crw------- 1 root root    7,  64 Dec  8 16:18 vcsu
+crw------- 1 root root    7,  65 Dec  8 16:18 vcsu1
+drwxr-xr-x 2 root root        60 Dec  8 16:18 vfio
+crw------- 1 root root   10, 256 Dec  8 16:18 vga_arbiter
+crw------- 1 root root   10, 137 Dec  8 16:18 vhci
+crw-rw-rw- 1 root kvm    10, 238 Dec  8 16:18 vhost-net
+crw-rw-rw- 1 root kvm    10, 241 Dec  8 16:18 vhost-vsock
+drwxr-xr-x 2 root root        60 Dec  8 16:18 virtio-ports
+crw------- 1 root root  243,   1 Dec  8 16:18 vport1p1
+crw-rw-rw- 1 root root    1,   5 Dec  8 16:18 zero
+
+/dev/block:
+total 0
+lrwxrwxrwx 1 root root 7 Dec  8 16:18 252:0 -> ../dm-0
+lrwxrwxrwx 1 root root 7 Dec  8 16:18 252:1 -> ../dm-1
+lrwxrwxrwx 1 root root 6 Dec  8 16:18 8:0 -> ../sda
+lrwxrwxrwx 1 root root 7 Dec  8 16:18 8:1 -> ../sda1
+lrwxrwxrwx 1 root root 6 Dec  8 16:18 8:16 -> ../sdb
+lrwxrwxrwx 1 root root 7 Dec  8 16:18 8:2 -> ../sda2
+lrwxrwxrwx 1 root root 7 Dec  8 16:18 8:3 -> ../sda3
+
+/dev/bsg:
+total 0
+crw------- 1 root root 244, 0 Dec  8 16:18 6:0:0:0
+crw------- 1 root root 244, 1 Dec  8 16:18 6:0:1:0
+
+/dev/char:
+total 0
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 10:144 -> ../nvram
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 10:183 -> ../hwrng
+lrwxrwxrwx 1 root root 12 Dec  8 16:18 10:196 -> ../vfio/vfio
+lrwxrwxrwx 1 root root  9 Dec  8 16:18 10:227 -> ../mcelog
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 10:228 -> ../hpet
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 10:229 -> ../fuse
+lrwxrwxrwx 1 root root 11 Dec  8 16:18 10:231 -> ../snapshot
+lrwxrwxrwx 1 root root 16 Dec  8 16:18 10:234 -> ../btrfs-control
+lrwxrwxrwx 1 root root  9 Dec  8 16:18 10:235 -> ../autofs
+lrwxrwxrwx 1 root root 17 Dec  8 16:18 10:236 -> ../mapper/control
+lrwxrwxrwx 1 root root  9 Dec  8 16:18 10:242 -> ../rfkill
+lrwxrwxrwx 1 root root 14 Dec  8 16:18 10:256 -> ../vga_arbiter
+lrwxrwxrwx 1 root root 14 Dec  8 16:18 10:257 -> ../userfaultfd
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 10:258 -> ../udmabuf
+lrwxrwxrwx 1 root root 18 Dec  8 16:18 10:259 -> ../cpu_dma_latency
+lrwxrwxrwx 1 root root 21 Dec  8 16:18 10:260 -> ../cpu_wakeup_latency
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 10:261 -> ../iommu
+lrwxrwxrwx 1 root root 12 Dec  8 16:18 116:33 -> ../snd/timer
+lrwxrwxrwx 1 root root 15 Dec  8 16:18 13:32 -> ../input/mouse0
+lrwxrwxrwx 1 root root 15 Dec  8 16:18 13:33 -> ../input/mouse1
+lrwxrwxrwx 1 root root 13 Dec  8 16:18 13:63 -> ../input/mice
+lrwxrwxrwx 1 root root 15 Dec  8 16:18 13:64 -> ../input/event0
+lrwxrwxrwx 1 root root 15 Dec  8 16:18 13:65 -> ../input/event1
+lrwxrwxrwx 1 root root 15 Dec  8 16:18 13:66 -> ../input/event2
+lrwxrwxrwx 1 root root 15 Dec  8 16:18 13:67 -> ../input/event3
+lrwxrwxrwx 1 root root  6 Dec  8 16:18 1:1 -> ../mem
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 1:11 -> ../kmsg
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 1:3 -> ../null
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 1:4 -> ../port
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 1:5 -> ../zero
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 1:7 -> ../full
+lrwxrwxrwx 1 root root  9 Dec  8 16:18 1:8 -> ../random
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 1:9 -> ../urandom
+lrwxrwxrwx 1 root root 12 Dec  8 16:18 202:0 -> ../cpu/0/msr
+lrwxrwxrwx 1 root root 14 Dec  8 16:18 203:0 -> ../cpu/0/cpuid
+lrwxrwxrwx 1 root root  6 Dec  8 16:18 21:0 -> ../sg0
+lrwxrwxrwx 1 root root  6 Dec  8 16:18 21:1 -> ../sg1
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 242:0 -> ../usbmon0
+lrwxrwxrwx 1 root root 11 Dec  8 16:18 243:1 -> ../vport1p1
+lrwxrwxrwx 1 root root 14 Dec  8 16:18 244:0 -> ../bsg/6:0:0:0
+lrwxrwxrwx 1 root root 14 Dec  8 16:18 244:1 -> ../bsg/6:0:1:0
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 249:0 -> ../rtc0
+lrwxrwxrwx 1 root root 18 Dec  8 16:18 250:0 -> ../dma_heap/system
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 4:0 -> ../tty0
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 4:1 -> ../tty1
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:10 -> ../tty10
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:11 -> ../tty11
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:12 -> ../tty12
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:13 -> ../tty13
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:14 -> ../tty14
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:15 -> ../tty15
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:16 -> ../tty16
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:17 -> ../tty17
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:18 -> ../tty18
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:19 -> ../tty19
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 4:2 -> ../tty2
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:20 -> ../tty20
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:21 -> ../tty21
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:22 -> ../tty22
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:23 -> ../tty23
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:24 -> ../tty24
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:25 -> ../tty25
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:26 -> ../tty26
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:27 -> ../tty27
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:28 -> ../tty28
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:29 -> ../tty29
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 4:3 -> ../tty3
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:30 -> ../tty30
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:31 -> ../tty31
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:32 -> ../tty32
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:33 -> ../tty33
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:34 -> ../tty34
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:35 -> ../tty35
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:36 -> ../tty36
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:37 -> ../tty37
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:38 -> ../tty38
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:39 -> ../tty39
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 4:4 -> ../tty4
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:40 -> ../tty40
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:41 -> ../tty41
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:42 -> ../tty42
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:43 -> ../tty43
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:44 -> ../tty44
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:45 -> ../tty45
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:46 -> ../tty46
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:47 -> ../tty47
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:48 -> ../tty48
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:49 -> ../tty49
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 4:5 -> ../tty5
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:50 -> ../tty50
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:51 -> ../tty51
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:52 -> ../tty52
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:53 -> ../tty53
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:54 -> ../tty54
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:55 -> ../tty55
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:56 -> ../tty56
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:57 -> ../tty57
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:58 -> ../tty58
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:59 -> ../tty59
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 4:6 -> ../tty6
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:60 -> ../tty60
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:61 -> ../tty61
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:62 -> ../tty62
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:63 -> ../tty63
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 4:64 -> ../ttyS0
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 4:7 -> ../tty7
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 4:8 -> ../tty8
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 4:9 -> ../tty9
+lrwxrwxrwx 1 root root  6 Dec  8 16:18 5:0 -> ../tty
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 5:1 -> ../console
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 5:2 -> ../ptmx
+lrwxrwxrwx 1 root root  6 Dec  8 16:18 7:0 -> ../vcs
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 7:1 -> ../vcs1
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 7:128 -> ../vcsa
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 7:129 -> ../vcsa1
+lrwxrwxrwx 1 root root  7 Dec  8 16:18 7:64 -> ../vcsu
+lrwxrwxrwx 1 root root  8 Dec  8 16:18 7:65 -> ../vcsu1
+
+/dev/cpu:
+total 0
+drwxr-xr-x 2 root root 80 Dec  8 16:17 0
+
+/dev/cpu/0:
+total 0
+crw------- 1 root root 203, 0 Dec  8 16:18 cpuid
+crw------- 1 root root 202, 0 Dec  8 16:18 msr
+
+/dev/cs:
+total 0
+lrwxrwxrwx 1 root root 7 Dec  8 16:18 root -> ../dm-0
+lrwxrwxrwx 1 root root 7 Dec  8 16:18 swap -> ../dm-1
+
+/dev/disk:
+total 0
+drwxr-xr-x 2 root root 180 Dec  8 16:18 by-diskseq
+drwxr-xr-x 2 root root 240 Dec  8 16:18 by-id
+drwxr-xr-x 2 root root 100 Dec  8 16:18 by-partuuid
+drwxr-xr-x 3 root root 160 Dec  8 16:18 by-path
+drwxr-xr-x 2 root root 120 Dec  8 16:18 by-uuid
+
+/dev/disk/by-diskseq:
+total 0
+lrwxrwxrwx 1 root root  9 Dec  8 16:18 1 -> ../../sda
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 1-part1 -> ../../sda1
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 1-part2 -> ../../sda2
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 1-part3 -> ../../sda3
+lrwxrwxrwx 1 root root  9 Dec  8 16:18 2 -> ../../sdb
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 3 -> ../../dm-0
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 4 -> ../../dm-1
+
+/dev/disk/by-id:
+total 0
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 dm-name-cs-root -> ../../dm-0
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 dm-name-cs-swap -> ../../dm-1
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 dm-uuid-LVM-G5kHOiGgplowX5yYXF3BFC1hioMmAqJFRmxjLB7oFSq5HBHAgxbx5ACSnBoV3tvp -> ../../dm-0
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 dm-uuid-LVM-G5kHOiGgplowX5yYXF3BFC1hioMmAqJFU6CpPPjxZMhdnVNFuirCd9wwjHiYKT0g -> ../../dm-1
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 lvm-pv-uuid-A4GgZZ-kSUM-0Y8m-682x-sIwe-5oYF-CM2SqX -> ../../sda3
+lrwxrwxrwx 1 root root  9 Dec  8 16:18 scsi-0QEMU_QEMU_HARDDISK_drive-scsi0-0-0-0 -> ../../sda
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 scsi-0QEMU_QEMU_HARDDISK_drive-scsi0-0-0-0-part1 -> ../../sda1
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 scsi-0QEMU_QEMU_HARDDISK_drive-scsi0-0-0-0-part2 -> ../../sda2
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 scsi-0QEMU_QEMU_HARDDISK_drive-scsi0-0-0-0-part3 -> ../../sda3
+lrwxrwxrwx 1 root root  9 Dec  8 16:18 scsi-0QEMU_QEMU_HARDDISK_drive-scsi0-0-1-0 -> ../../sdb
+
+/dev/disk/by-partuuid:
+total 0
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 498fdc79-b3c3-4bb4-a53b-008a9ed31e1e -> ../../sda3
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 adf2c595-2a08-4786-ba9c-40c955b60732 -> ../../sda1
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 cd368625-a1da-4d97-8a7c-367cd75d6044 -> ../../sda2
+
+/dev/disk/by-path:
+total 0
+lrwxrwxrwx 1 root root   9 Dec  8 16:18 pci-0000:01:00.0-scsi-0:0:0:0 -> ../../sda
+drwxr-xr-x 5 root root 100 Dec  8 16:18 pci-0000:01:00.0-scsi-0:0:0:0-part
+lrwxrwxrwx 1 root root  10 Dec  8 16:18 pci-0000:01:00.0-scsi-0:0:0:0-part1 -> ../../sda1
+lrwxrwxrwx 1 root root  10 Dec  8 16:18 pci-0000:01:00.0-scsi-0:0:0:0-part2 -> ../../sda2
+lrwxrwxrwx 1 root root  10 Dec  8 16:18 pci-0000:01:00.0-scsi-0:0:0:0-part3 -> ../../sda3
+lrwxrwxrwx 1 root root   9 Dec  8 16:18 pci-0000:01:00.0-scsi-0:0:1:0 -> ../../sdb
+
+'/dev/disk/by-path/pci-0000:01:00.0-scsi-0:0:0:0-part':
+total 0
+drwxr-xr-x 2 root root 100 Dec  8 16:18 by-partnum
+drwxr-xr-x 2 root root 100 Dec  8 16:18 by-partuuid
+drwxr-xr-x 2 root root  60 Dec  8 16:18 by-uuid
+
+'/dev/disk/by-path/pci-0000:01:00.0-scsi-0:0:0:0-part/by-partnum':
+total 0
+lrwxrwxrwx 1 root root 16 Dec  8 16:18 1 -> ../../../../sda1
+lrwxrwxrwx 1 root root 16 Dec  8 16:18 2 -> ../../../../sda2
+lrwxrwxrwx 1 root root 16 Dec  8 16:18 3 -> ../../../../sda3
+
+'/dev/disk/by-path/pci-0000:01:00.0-scsi-0:0:0:0-part/by-partuuid':
+total 0
+lrwxrwxrwx 1 root root 16 Dec  8 16:18 498fdc79-b3c3-4bb4-a53b-008a9ed31e1e -> ../../../../sda3
+lrwxrwxrwx 1 root root 16 Dec  8 16:18 adf2c595-2a08-4786-ba9c-40c955b60732 -> ../../../../sda1
+lrwxrwxrwx 1 root root 16 Dec  8 16:18 cd368625-a1da-4d97-8a7c-367cd75d6044 -> ../../../../sda2
+
+'/dev/disk/by-path/pci-0000:01:00.0-scsi-0:0:0:0-part/by-uuid':
+total 0
+lrwxrwxrwx 1 root root 16 Dec  8 16:18 cc41a59f-a178-4bae-af1e-88aee9aa1c31 -> ../../../../sda2
+
+/dev/disk/by-uuid:
+total 0
+lrwxrwxrwx 1 root root  9 Dec  8 16:18 0eb77089-d133-4b20-8755-524d485949fc -> ../../sdb
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 21e8b0a2-8c4a-428a-8bae-9f500b9c034f -> ../../dm-0
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 cc41a59f-a178-4bae-af1e-88aee9aa1c31 -> ../../sda2
+lrwxrwxrwx 1 root root 10 Dec  8 16:18 db9611d2-dc40-42fc-b717-f562e28c1b5c -> ../../dm-1
+
+/dev/dma_heap:
+total 0
+crw------- 1 root root 250, 0 Dec  8 16:18 system
+
+/dev/input:
+total 0
+drwxr-xr-x 2 root root    120 Dec  8 16:18 by-path
+crw------- 1 root root 13, 64 Dec  8 16:18 event0
+crw------- 1 root root 13, 65 Dec  8 16:18 event1
+crw------- 1 root root 13, 66 Dec  8 16:18 event2
+crw------- 1 root root 13, 67 Dec  8 16:18 event3
+crw------- 1 root root 13, 63 Dec  8 16:18 mice
+crw------- 1 root root 13, 32 Dec  8 16:18 mouse0
+crw------- 1 root root 13, 33 Dec  8 16:18 mouse1
+
+/dev/input/by-path:
+total 0
+lrwxrwxrwx 1 root root 9 Dec  8 16:18 platform-LNXPWRBN:00-event -> ../event0
+lrwxrwxrwx 1 root root 9 Dec  8 16:18 platform-i8042-serio-0-event-kbd -> ../event1
+lrwxrwxrwx 1 root root 9 Dec  8 16:18 platform-i8042-serio-1-event-mouse -> ../event3
+lrwxrwxrwx 1 root root 9 Dec  8 16:18 platform-i8042-serio-1-mouse -> ../mouse0
+
+/dev/mapper:
+total 0
+crw------- 1 root root 10, 236 Dec  8 16:18 control
+lrwxrwxrwx 1 root root       7 Dec  8 16:18 cs-root -> ../dm-0
+lrwxrwxrwx 1 root root       7 Dec  8 16:18 cs-swap -> ../dm-1
+
+/dev/net:
+total 0
+crw-rw-rw- 1 root root 10, 200 Dec  8 16:18 tun
+
+/dev/pts:
+total 0
+c--------- 1 root root 5, 2 Dec  8 16:18 ptmx
+
+/dev/shm:
+total 0
+
+/dev/snd:
+total 0
+crw-rw---- 1 root audio 116,  1 Dec  8 16:18 seq
+crw-rw---- 1 root audio 116, 33 Dec  8 16:18 timer
+
+/dev/vfio:
+total 0
+crw-rw-rw- 1 root root 10, 196 Dec  8 16:18 vfio
+
+/dev/virtio-ports:
+total 0
+lrwxrwxrwx 1 root root 11 Dec  8 16:18 org.libguestfs.channel.0 -> ../vport1p1
+/init: cat /proc/mounts
+/dev/root / ext2 rw,noatime 0 0
+/proc /proc proc rw,relatime 0 0
+/sys /sys sysfs rw,relatime 0 0
+/dev /dev devtmpfs rw,relatime,size=602856k,nr_inodes=150714,mode=755,inode64 0 0
+/dev/pts /dev/pts devpts rw,relatime,mode=600,ptmxmode=000 0 0
+shmfs /dev/shm tmpfs rw,relatime,inode64 0 0
+tmpfs /run tmpfs rw,nosuid,relatime,size=244816k,mode=755,inode64 0 0
+/init: cat /proc/mdstat
+Personalities : 
+unused devices: <none>
+/init: lsblk
+NAME        MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
+sda           8:0    0  32G  0 disk 
+|-sda1        8:1    0   1M  0 part 
+|-sda2        8:2    0   1G  0 part 
+`-sda3        8:3    0  31G  0 part 
+  |-cs-root 252:0    0  30G  0 lvm  
+  `-cs-swap 252:1    0   1G  0 lvm  
+sdb           8:16   0   4G  0 disk /
+/init: blkid
+/dev/mapper/cs-swap: UUID="db9611d2-dc40-42fc-b717-f562e28c1b5c" TYPE="swap"
+/dev/sdb: UUID="0eb77089-d133-4b20-8755-524d485949fc" BLOCK_SIZE="4096" TYPE="ext2"
+/dev/mapper/cs-root: UUID="21e8b0a2-8c4a-428a-8bae-9f500b9c034f" BLOCK_SIZE="4096" TYPE="ext4"
+/dev/sda2: UUID="cc41a59f-a178-4bae-af1e-88aee9aa1c31" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="cd368625-a1da-4d97-8a7c-367cd75d6044"
+/dev/sda3: UUID="A4GgZZ-kSUM-0Y8m-682x-sIwe-5oYF-CM2SqX" TYPE="LVM2_member" PARTUUID="498fdc79-b3c3-4bb4-a53b-008a9ed31e1e"
+/dev/sda1: PARTUUID="adf2c595-2a08-4786-ba9c-40c955b60732"
+/init: lvm config
+devices {
+\tuse_devicesfile=0
+}
+/init: lvm pvs
+  PV         VG Fmt  Attr PSize   PFree
+  /dev/sda3  cs lvm2 a--  <31.00g    0 
+/init: lvm vgs
+  VG #PV #LV #SN Attr    VSize   VFree
+  cs   1   2   0 wz--n-- <31.00g    0 
+/init: lvm lvs
+  LV   VG Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  root cs -wi-a----- <30.00g                                                    
+  swap cs -wi-a-----   1.00g                                                    
+/init: ip a
+1: \x1b[1;36mlo: \x1b[0m<LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback \x1b[1;33m00:00:00:00:00:00\x1b[0m brd \x1b[1;33m00:00:00:00:00:00\x1b[0m
+    inet \x1b[1;35m127.0.0.1\x1b[0m/8 brd \x1b[1;35m127.255.255.255 \x1b[0mscope host lo
+       valid_lft forever preferred_lft forever
+    inet6 \x1b[1;94m::1\x1b[0m/128 scope host proto kernel_lo 
+       valid_lft forever preferred_lft forever
+/init: ip r
+/init: cat /etc/resolv.conf
+cat: /etc/resolv.conf: No such file or directory
+/init: lsmod
+Module                  Size  Used by
+virtio_snd             61440  0
+snd_pcm               221184  1 virtio_snd
+snd_timer              57344  1 snd_pcm
+snd                   159744  3 virtio_snd,snd_timer,snd_pcm
+soundcore              12288  1 snd
+crc8                   12288  0
+crc7                   12288  0
+crc_itu_t              12288  0
+virtiofs               49152  0
+fuse                  319488  1 virtiofs
+virtio_vdpa            24576  0
+vdpa                   40960  1 virtio_vdpa
+virtio_rtc             36864  0
+virtio_mmio            24576  0
+virtio_mem             61440  0
+virtio_input           20480  0
+virtio_dma_buf         12288  0
+virtio_balloon         32768  0
+virtio_vfio_pci        40960  0
+vfio_pci_core         114688  1 virtio_vfio_pci
+irqbypass              16384  1 vfio_pci_core
+vfio                   86016  2 vfio_pci_core,virtio_vfio_pci
+iommufd               159744  1 vfio
+virtio_scsi            32768  3
+nd_pmem                24576  0
+virtio_net            139264  0
+net_failover           24576  1 virtio_net
+failover               16384  1 net_failover
+virtio_can             28672  0
+virtio_crypto          53248  0
+crypto_engine          28672  1 virtio_crypto
+virtio_bt              20480  0
+bluetooth            1224704  1 virtio_bt
+rfkill                 45056  1 bluetooth
+nfit                   94208  0
+libnvdimm             270336  2 nd_pmem,nfit
+crc32_cryptoapi        12288  0
+/init: date
+Tue Dec  8 16:18:12 UTC 2026
+/init: echo -n 'clocksource: '
+clocksource: /init: cat /sys/devices/system/clocksource/clocksource0/current_clocksource
+kvm-clock
+/init: echo -n 'uptime: '
+uptime: /init: cat /proc/uptime
+17.83 0.04
+/init: cmd=guestfsd
+//init: grep -Eo 'guestfs_channel=[^[:space:]]+' /proc/cmdline
+/init: eval
+/init: test x '!=' x
+/init: test 1 = 1
+/init: cmd='guestfsd --verbose'
+/init: test '' = 1
+/init: false
+/init: test '' = 1
+/init: echo guestfsd --verbose
+guestfsd --verbose
+/init: guestfsd --verbose
+lvm_system_dir = /tmp/lvm
+OCaml daemon loaded
+commandrvf: stdout=y stderr=y flags=0x0
+commandrvf: ls -1v /dev/disk/by-path
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/sda
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/sdb
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+trying to open virtio-serial channel '/dev/virtio-ports/org.libguestfs.channel.0'
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+libguestfs: recv_from_daemon: received GUESTFS_LAUNCH_FLAG
+libguestfs: appliance is up
+guestfsd: <= list_partitions (0x8) request length 40 bytes
+command: ls '-1v' '/dev/disk/by-path'
+command: ls returned 0
+command: ls: stdout:
+pci-0000:01:00.0-scsi-0:0:0:0
+pci-0000:01:00.0-scsi-0:0:0:0-part
+pci-0000:01:00.0-scsi-0:0:0:0-part1
+pci-0000:01:00.0-scsi-0:0:0:0-part2
+pci-0000:01:00.0-scsi-0:0:0:0-part3
+pci-0000:01:00.0-scsi-0:0:1:0
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/sda
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/sdb
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+guestfsd: => list_partitions (0x8) took 0.28 secs
+guestfsd: <= vfs_type (0xc6) request length 56 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/sda1
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+command: blkid '-c' '/dev/null' '-o' 'value' '-s' 'TYPE' '/dev/sda1'
+guestfsd: => vfs_type (0xc6) took 0.16 secs
+guestfsd: <= vfs_type (0xc6) request length 56 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/sda2
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+command: blkid returned 0
+command: blkid '-c' '/dev/null' '-o' 'value' '-s' 'TYPE' '/dev/sda2'
+command: blkid returned 0
+command: blkid: stdout:
+ext4
+guestfsd: => vfs_type (0xc6) took 0.20 secs
+guestfsd: <= vfs_type (0xc6) request length 56 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/sda3
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+command: blkid '-c' '/dev/null' '-o' 'value' '-s' 'TYPE' '/dev/sda3'
+command: blkid returned 0
+command: blkid: stdout:
+LVM2_member
+guestfsd: => vfs_type (0xc6) took 0.16 secs
+guestfsd: <= internal_feature_available (0x1ca) request length 48 bytes
+guestfsd: => internal_feature_available (0x1ca) took 0.00 secs
+guestfsd: <= lvs (0xb) request length 40 bytes
+command: lvm 'lvs' '--help'
+command: lvm returned 0
+command: lvm: stdout:
+  lvs - Display information about logical volumes
+
+  lvs
+\t[ -a|--all ]
+\t[ -H|--history ]
+\t[ -o|--options String ]
+\t[ -O|--sort String ]
+\t[ -S|--select String ]
+\t[    --aligned ]
+\t[    --binary ]
+\t[    --configreport log|vg|lv|pv|pvseg|seg ]
+\t[    --foreign ]
+\t[    --headings none|abbrev|full|0|1|2 ]
+\t[    --ignorelockingfailure ]
+\t[    --logonly ]
+\t[    --nameprefixes ]
+\t[    --noheadings ]
+\t[    --nosuffix ]
+\t[    --readonly ]
+\t[    --reportformat basic|json|json_std ]
+\t[    --rows ]
+\t[    --segments ]
+\t[    --separator String ]
+\t[    --shared ]
+\t[    --unbuffered ]
+\t[    --units [Number]r|R|h|H|b|B|s|S|k|K|m|M|g|G|t|T|p|P|e|E ]
+\t[    --unquoted ]
+\t[ COMMON_OPTIONS ]
+\t[ VG|LV|Tag ... ]
+
+  Common options for lvm:
+\t[ -d|--debug ]
+\t[ -h|--help ]
+\t[ -q|--quiet ]
+\t[ -v|--verbose ]
+\t[ -y|--yes ]
+\t[ -t|--test ]
+\t[    --commandprofile String ]
+\t[    --config String ]
+\t[    --driverloaded y|n ]
+\t[    --nolocking ]
+\t[    --lockopt String ]
+\t[    --longhelp ]
+\t[    --profile String ]
+\t[    --version ]
+\t[    --devicesfile String ]
+\t[    --devices PV ]
+\t[    --nohints ]
+\t[    --journal String ]
+
+  Use --longhelp to show all options and advanced commands.
+command: lvm 'lvs' '-o' 'vg_name,lv_name' '-S' 'lv_role=public && lv_skip_activation!=yes' '--noheadings' '--separator' '/'
+command: lvm returned 0
+command: lvm: stdout:
+  cs/root
+  cs/swap
+guestfsd: => lvs (0xb) took 0.36 secs
+guestfsd: <= vfs_type (0xc6) request length 56 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/cs/root
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+command: blkid '-c' '/dev/null' '-o' 'value' '-s' 'TYPE' '/dev/cs/root'
+command: blkid returned 0
+command: blkid: stdout:
+ext4
+guestfsd: => vfs_type (0xc6) took 0.19 secs
+guestfsd: <= vfs_type (0xc6) request length 56 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/cs/swap
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+command: blkid '-c' '/dev/null' '-o' 'value' '-s' 'TYPE' '/dev/cs/swap'
+command: blkid returned 0
+command: blkid: stdout:
+swap
+guestfsd: => vfs_type (0xc6) took 0.21 secs
+guestfsd: <= inspect_os (0x1e0) request length 40 bytes
+list_filesystems: start
+list_filesystems: checking for whole devices
+command: ls '-1v' '/dev/disk/by-path'
+command: ls returned 0
+command: ls: stdout:
+pci-0000:01:00.0-scsi-0:0:0:0
+pci-0000:01:00.0-scsi-0:0:0:0-part
+pci-0000:01:00.0-scsi-0:0:0:0-part1
+pci-0000:01:00.0-scsi-0:0:0:0-part2
+pci-0000:01:00.0-scsi-0:0:0:0-part3
+pci-0000:01:00.0-scsi-0:0:1:0
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/sda
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/sdb
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+list_filesystems: checking for device-mapper devices
+command: lvm 'lvs' '-o' 'vg_name,lv_name' '-S' 'lv_role=public && lv_skip_activation!=yes' '--noheadings' '--separator' '/'
+command: lvm returned 0
+command: lvm: stdout:
+  cs/root
+  cs/swap
+command: lvm 'lvs' '-o' 'vg_name,lv_name' '-S' 'lv_role=public && lv_skip_activation!=yes' '--noheadings' '--separator' '/'
+command: lvm returned 0
+command: lvm: stdout:
+  cs/root
+  cs/swap
+list_filesystems: checking for partitions
+command: ls '-1v' '/dev/disk/by-path'
+command: ls returned 0
+command: ls: stdout:
+pci-0000:01:00.0-scsi-0:0:0:0
+pci-0000:01:00.0-scsi-0:0:0:0-part
+pci-0000:01:00.0-scsi-0:0:0:0-part1
+pci-0000:01:00.0-scsi-0:0:0:0-part2
+pci-0000:01:00.0-scsi-0:0:0:0-part3
+pci-0000:01:00.0-scsi-0:0:1:0
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/sda
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/sdb
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+print_partition_table_machine_readable (called from part_get_parttype): /dev/sda
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+command: parted '-m' '-s' '--' '/dev/sda' 'unit' 'b' 'print'
+command: parted returned 0
+command: parted: stdout:
+BYT;
+/dev/sda:34359738368B:scsi:512:512:gpt:QEMU QEMU HARDDISK:pmbr_boot;
+1:1048576B:2097151B:1048576B:::bios_grub;
+2:2097152B:1075838975B:1073741824B:ext4::;
+3:1075838976B:34358689791B:33282850816B:::lvm;
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+command: sfdisk '--part-type' '/dev/sda' '1'
+command: sfdisk returned 0
+command: sfdisk: stdout:
+21686148-6449-6E6F-744E-656564454649
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+print_partition_table_machine_readable (called from part_get_parttype): /dev/sda
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+command: parted '-m' '-s' '--' '/dev/sda' 'unit' 'b' 'print'
+command: parted returned 0
+command: parted: stdout:
+BYT;
+/dev/sda:34359738368B:scsi:512:512:gpt:QEMU QEMU HARDDISK:pmbr_boot;
+1:1048576B:2097151B:1048576B:::bios_grub;
+2:2097152B:1075838975B:1073741824B:ext4::;
+3:1075838976B:34358689791B:33282850816B:::lvm;
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+command: sfdisk '--part-type' '/dev/sda' '2'
+command: sfdisk returned 0
+command: sfdisk: stdout:
+0FC63DAF-8483-4772-8E79-3D69D8477DE4
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+print_partition_table_machine_readable (called from part_get_parttype): /dev/sda
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+command: parted '-m' '-s' '--' '/dev/sda' 'unit' 'b' 'print'
+command: parted returned 0
+command: parted: stdout:
+BYT;
+/dev/sda:34359738368B:scsi:512:512:gpt:QEMU QEMU HARDDISK:pmbr_boot;
+1:1048576B:2097151B:1048576B:::bios_grub;
+2:2097152B:1075838975B:1073741824B:ext4::;
+3:1075838976B:34358689791B:33282850816B:::lvm;
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+command: sfdisk '--part-type' '/dev/sda' '3'
+command: sfdisk returned 0
+command: sfdisk: stdout:
+E6D6D379-F507-44C2-A23C-238F2A3DF928
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+command: blkid '-c' '/dev/null' '-o' 'value' '-s' 'TYPE' '/dev/sda1'
+command: blkid returned 0
+list_filesystems: adding "/dev/sda1", "unknown"
+command: blkid '-c' '/dev/null' '-o' 'value' '-s' 'TYPE' '/dev/sda2'
+command: blkid returned 0
+command: blkid: stdout:
+ext4
+list_filesystems: adding "/dev/sda2", "ext4"
+command: blkid '-c' '/dev/null' '-o' 'value' '-s' 'TYPE' '/dev/sda3'
+command: blkid returned 0
+command: blkid: stdout:
+LVM2_member
+list_filesystems: checking for MD devices
+list_filesystems: checking for logical volumes
+command: lvm 'lvs' '-o' 'vg_name,lv_name' '-S' 'lv_role=public && lv_skip_activation!=yes' '--noheadings' '--separator' '/'
+command: lvm returned 0
+command: lvm: stdout:
+  cs/root
+  cs/swap
+command: blkid '-c' '/dev/null' '-o' 'value' '-s' 'TYPE' '/dev/cs/root'
+command: blkid returned 0
+command: blkid: stdout:
+ext4
+list_filesystems: adding "/dev/cs/root", "ext4"
+command: blkid '-c' '/dev/null' '-o' 'value' '-s' 'TYPE' '/dev/cs/swap'
+command: blkid returned 0
+command: blkid: stdout:
+swap
+list_filesystems: adding "/dev/cs/swap", "swap"
+list_filesystems: checking for LDM volumes
+list_filesystems: finished
+check_for_filesystem_on: /dev/sda1 (unknown)
+command: mount '-o' 'ro' '/dev/sda1' '/sysroot/'
+[   27.366495] EXT4-fs (sda1): VFS: Can't find ext4 filesystem
+[   27.374378] EXT4-fs (sda1): VFS: Can't find ext4 filesystem
+[   27.382532] EXT4-fs (sda1): VFS: Can't find ext4 filesystem
+[   27.554415] ISOFS: Unable to identify CD-ROM format.
+[   27.741643] FAT-fs (sda1): invalid media value (0xe2)
+[   27.741834] FAT-fs (sda1): Can't find a valid FAT filesystem
+[   27.906066] hfs: can't find a HFS filesystem on dev sda1
+[   28.152359] hfsplus: unable to find HFS+ superblock
+command: mount returned 32
+command: mount: stderr:
+mount: /sysroot: wrong fs type, bad option, bad superblock on /dev/sda1, missing codepage or helper program, or other error.
+       dmesg(1) may have more information after failed mount system call.
+check_for_filesystem_on: /dev/sda2 (ext4)
+command: mount '-o' 'ro' '/dev/sda2' '/sysroot/'
+[   28.364830] EXT4-fs (sda2): mounted filesystem cc41a59f-a178-4bae-af1e-88aee9aa1c31 ro with ordered data mode. Quota mode: none.
+command: mount returned 0
+chroot: /sysroot: running 'is_file: /grub/menu.lst'
+chroot: /sysroot: running 'is_file: /grub/grub.conf'
+chroot: /sysroot: running 'is_file: /grub2/grub.cfg'
+check_filesystem: /dev/sda2 matched Grub /boot
+command: umount '/sysroot'
+[   28.481778] EXT4-fs (sda2): unmounting filesystem cc41a59f-a178-4bae-af1e-88aee9aa1c31.
+command: umount returned 0
+check_for_filesystem_on: /dev/cs/root (ext4)
+command: mount '-o' 'ro' '/dev/cs/root' '/sysroot/'
+[   28.598181] EXT4-fs (dm-0): mounted filesystem 21e8b0a2-8c4a-428a-8bae-9f500b9c034f ro with ordered data mode. Quota mode: none.
+command: mount returned 0
+chroot: /sysroot: running 'is_file: /grub/menu.lst'
+chroot: /sysroot: running 'is_file: /grub/grub.conf'
+chroot: /sysroot: running 'is_file: /grub2/grub.cfg'
+chroot: /sysroot: running 'is_dir: /etc'
+chroot: /sysroot: running 'is_dir: /bin'
+chroot: /sysroot: running 'is_dir: /etc'
+chroot: /sysroot: running 'is_dir: /bin'
+chroot: /sysroot: running 'is_dir: /etc'
+chroot: /sysroot: running 'is_dir: /bin'
+chroot: /sysroot: running 'is_file: /hurd/console'
+chroot: /sysroot: running 'is_dir: /etc'
+chroot: /sysroot: running 'is_dir: /bin'
+chroot: /sysroot: running 'is_dir: /etc'
+chroot: /sysroot: running 'is_dir: /bin'
+chroot: /sysroot: running 'is_symlink: /bin'
+chroot: /sysroot: running 'readlink: /bin'
+chroot: /sysroot: running 'is_file: /etc/fstab'
+check_filesystem: /dev/cs/root matched Linux root
+check_tests: checking /etc/os-release
+chroot: /sysroot: running 'is_file: /etc/os-release'
+chroot: /sysroot: running 'parse_os_release'
+parse_version_from_major_minor: parsing '45'
+chroot: /sysroot: running 'is_file: /bin/bash'
+chroot: /sysroot: running 'realpath: /bin/bash'
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /usr/bin/bash
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+chroot: /sysroot: running 'file: /usr/bin/bash'
+command: file '--help'
+command: file returned 0
+command: file: stdout:
+Usage: file [OPTION...] [FILE...]
+Determine type of FILEs.
+
+      --help                 display this help and exit
+  -v, --version              output version information and exit
+  -m, --magic-file LIST      use LIST as a colon-separated list of magic
+                               number files
+  -z, --uncompress           try to look inside compressed files
+  -Z, --uncompress-noreport  only print the contents of compressed files
+  -b, --brief                do not prepend filenames to output lines
+  -c, --checking-printout    print the parsed form of the magic file, use in
+                               conjunction with -m to debug a new magic file
+                               before installing it
+  -e, --exclude TEST         exclude TEST from the list of test to be
+                               performed for file. Valid tests are:
+                               apptype, ascii, cdf, compress, csv, elf,
+                               encoding, soft, tar, json, simh,
+                               text, tokens
+      --exclude-quiet TEST   like exclude, but ignore unknown tests
+  -f, --files-from FILE      read the filenames to be examined from FILE
+  -F, --separator STRING     use string as separator instead of `:'
+  -i, --mime                 output MIME type strings (--mime-type and
+                               --mime-encoding)
+      --apple                output the Apple CREATOR/TYPE
+      --extension            output a slash-separated list of extensions
+      --mime-type            output the MIME type
+      --mime-encoding        output the MIME encoding
+  -k, --keep-going           don't stop at the first match
+  -l, --list                 list magic strength
+  -L, --dereference          follow symlinks (default if POSIXLY_CORRECT is set)
+  -h, --no-dereference       don't follow symlinks (default if POSIXLY_CORRECT is not set) (default)
+  -n, --no-buffer            do not buffer output
+  -N, --no-pad               do not pad output
+  -0, --print0               terminate filenames with ASCII NUL
+  -p, --preserve-date        preserve access times on files
+  -P, --parameter            set file engine parameter limits
+                                   bytes 7340032 max bytes to look inside file
+                               elf_notes     256 max ELF notes processed
+                               elf_phnum    2048 max ELF prog sections processed
+                               elf_shnum   32768 max ELF sections processed
+                                encoding   65536 max bytes to scan for encoding
+                                   indir      50 recursion limit for indirection
+                                    name     150 use limit for name/use magic
+                                   regex    8192 length limit for REGEX searches
+                                 magwarn      64 maximum number of magic warnings
+  -r, --raw                  don't translate unprintable chars to \ooo
+  -s, --special-files        treat special (block/char devices) files as
+                             ordinary ones
+  -S, --no-sandbox           disable system call sandboxing
+  -C, --compile              compile file specified by -m
+  -d, --debug                print debugging messages
+
+Report bugs to https://bugs.astron.com/
+command: file '-zSb' '/sysroot/usr/bin/bash'
+command: file returned 0
+command: file: stdout:
+ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=d9031743fd828bcf46966ab2cef8a25280f9c6ce, for GNU/Linux 3.2.0, stripped
+info: /etc/fstab in /dev/cs/root
+$
+#$
+# /etc/fstab$
+# Created by anaconda on Fri Dec  4 00:00:37 2026$
+#$
+# Accessible filesystems, by reference, are maintained under '/dev/disk/'.$
+# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.$
+#$
+# After editing this file, run 'systemctl daemon-reload' to update systemd$
+# units generated from this file.$
+#$
+UUID=21e8b0a2-8c4a-428a-8bae-9f500b9c034f / ext4 defaults 1 1$
+UUID=cc41a59f-a178-4bae-af1e-88aee9aa1c31 /boot ext4 defaults 1 2$
+UUID=db9611d2-dc40-42fc-b717-f562e28c1b5c none swap defaults 0 0$
+
+info: /etc/crypttab in /dev/cs/root
+
+chroot: /sysroot: running 'is_file: /etc/fstab'
+chroot: /sysroot: running 'check_fstab_aug'
+chroot: /sysroot: running 'is_file: /etc/crypttab'
+chroot: /sysroot: running 'check_fstab_aug'
+chroot: /sysroot: running 'is_file: /etc/mdadm.conf'
+chroot: /sysroot: running 'is_file: /etc/mdadm/mdadm.conf'
+augeas pathexpr = /augeas/load/*[ "/etc/fstab/" !~ regexp('^') + glob(incl) + regexp('/.*') and "/etc/crypttab/" !~ regexp('^') + glob(incl) + regexp('/.*') ]
+check_fstab_entry: augeas path: /files/etc/fstab/1
+check_fstab_entry: spec=UUID=21e8b0a2-8c4a-428a-8bae-9f500b9c034f
+check_fstab_entry: mp=/
+command: findfs 'UUID=21e8b0a2-8c4a-428a-8bae-9f500b9c034f'
+command: findfs returned 0
+command: findfs: stdout:
+/dev/mapper/cs-root
+command: lvm 'lvs' '-o' 'vg_name,lv_name' '-S' 'lv_role=public && lv_skip_activation!=yes' '--noheadings' '--separator' '/'
+command: lvm returned 0
+command: lvm: stdout:
+  cs/root
+  cs/swap
+check_fstab_entry: vfstype=ext4
+check_fstab_entry: augeas path: /files/etc/fstab/2
+check_fstab_entry: spec=UUID=cc41a59f-a178-4bae-af1e-88aee9aa1c31
+check_fstab_entry: mp=/boot
+command: findfs 'UUID=cc41a59f-a178-4bae-af1e-88aee9aa1c31'
+command: findfs returned 0
+command: findfs: stdout:
+/dev/sda2
+check_fstab_entry: vfstype=ext4
+check_fstab_entry: augeas path: /files/etc/fstab/3
+check_fstab_entry: spec=UUID=db9611d2-dc40-42fc-b717-f562e28c1b5c
+check_fstab_entry: mp=none
+command: findfs 'UUID=db9611d2-dc40-42fc-b717-f562e28c1b5c'
+command: findfs returned 0
+command: findfs: stdout:
+/dev/mapper/cs-swap
+command: lvm 'lvs' '-o' 'vg_name,lv_name' '-S' 'lv_role=public && lv_skip_activation!=yes' '--noheadings' '--separator' '/'
+command: lvm returned 0
+command: lvm: stdout:
+  cs/root
+  cs/swap
+check_fstab_entry: vfstype=swap
+chroot: /sysroot: running 'check_hostname_from_file: /etc/HOSTNAME'
+chroot: /sysroot: running 'check_hostname_from_file: /etc/hostname'
+chroot: /sysroot: running 'is_file: /usr/bin/dnf'
+command: umount '/sysroot'
+[   36.668150] EXT4-fs (dm-0): unmounting filesystem 21e8b0a2-8c4a-428a-8bae-9f500b9c034f.
+command: umount returned 0
+check_for_filesystem_on: /dev/cs/swap (swap)
+inspect_os: fses:
+fs: /dev/sda2 (ext4) role: other
+fs: /dev/cs/root (ext4) role: root
+    type: linux
+    distro: fedora
+    package_format: rpm
+    package_management: dnf
+    product_name: Fedora Linux 45 (Forty Five)
+    version: 45.0
+    arch: x86_64
+    hostname: fedora.local
+    fstab: [(/dev/cs/root, /), (/dev/sda2, /boot), (/dev/cs/swap, none)]
+
+fs: /dev/cs/swap (swap) role: swap
+inspect_os: collect_coreos_inspection_info
+inspect_os: check_for_duplicated_bsd_root
+inspect_os: check_for_duplicated_btrfs_snapshots_of_root
+inspect_os: collect_linux_inspection_info
+inspect_os: collect_linux_inspection_info_for /dev/cs/root (ext4)
+inspect_get_roots: roots:
+/dev/cs/root (ext4):
+    type: linux
+    distro: fedora
+    package_format: rpm
+    package_management: dnf
+    product_name: Fedora Linux 45 (Forty Five)
+    version: 45.0
+    arch: x86_64
+    hostname: fedora.local
+    fstab: [(/dev/cs/root, /), (/dev/sda2, /boot), (/dev/cs/swap, none)]
+guestfsd: => inspect_os (0x1e0) took 14.88 secs
+guestfsd: <= inspect_get_mountpoints (0x1f4) request length 56 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/cs/root
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+guestfsd: => inspect_get_mountpoints (0x1f4) took 0.13 secs
+guestfsd: <= mount (0x1) request length 64 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/cs/root
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+command: mount '/dev/cs/root' '/sysroot/'
+[   37.231070] EXT4-fs (dm-0): mounted filesystem 21e8b0a2-8c4a-428a-8bae-9f500b9c034f r/w with ordered data mode. Quota mode: none.
+guestfsd: => mount (0x1) took 0.27 secs
+guestfsd: <= mount (0x1) request length 68 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/sda2
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+command: mount returned 0
+command: mount '/dev/sda2' '/sysroot/boot'
+[   37.553118] EXT4-fs (sda2): mounted filesystem cc41a59f-a178-4bae-af1e-88aee9aa1c31 r/w with ordered data mode. Quota mode: none.
+guestfsd: => mount (0x1) took 0.31 secs
+guestfsd: <= inspect_get_type (0x1e3) request length 56 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/cs/root
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+guestfsd: => inspect_get_type (0x1e3) took 0.13 secs
+guestfsd: <= is_dir (0x26) request length 52 bytes
+command: mount returned 0
+chroot: /sysroot: running 'is_dir: /tmp'
+[  45.6] Setting a random seed
+guestfsd: => is_dir (0x26) took 0.04 secs
+guestfsd: <= inspect_get_type (0x1e3) request length 56 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/cs/root
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+guestfsd: => inspect_get_type (0x1e3) took 0.13 secs
+guestfsd: <= is_file (0x25) request length 68 bytes
+chroot: /sysroot: running 'is_file: /var/lib/random-seed'
+guestfsd: => is_file (0x25) took 0.03 secs
+guestfsd: <= is_file (0x25) request length 76 bytes
+chroot: /sysroot: running 'is_file: /var/lib/systemd/random-seed'
+guestfsd: => is_file (0x25) took 0.03 secs
+guestfsd: <= filesize (0xda) request length 72 bytes
+guestfsd: => filesize (0xda) took 0.00 secs
+guestfsd: <= truncate (0xc7) request length 72 bytes
+guestfsd: => truncate (0xc7) took 0.01 secs
+guestfsd: <= internal_write_append (0x122) request length 588 bytes
+guestfsd: => internal_write_append (0x122) took 0.00 secs
+guestfsd: <= is_file (0x25) request length 76 bytes
+chroot: /sysroot: running 'is_file: /var/lib/urandom/random-seed'
+guestfsd: => is_file (0x25) took 0.02 secs
+guestfsd: <= is_file (0x25) request length 76 bytes
+chroot: /sysroot: running 'is_file: /var/lib/misc/random-seed'
+guestfsd: => is_file (0x25) took 0.03 secs
+guestfsd: <= is_file (0x25) request length 64 bytes
+chroot: /sysroot: running 'is_file: /etc/random-seed'
+guestfsd: => is_file (0x25) took 0.03 secs
+guestfsd: <= lstatns (0x1a6) request length 60 bytes
+[  46.1] Running: truncate -s 0 /etc/machine-id
+guestfsd: => lstatns (0x1a6) took 0.00 secs
+guestfsd: <= inspect_get_type (0x1e3) request length 56 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/cs/root
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+guestfsd: => inspect_get_type (0x1e3) took 0.14 secs
+guestfsd: <= inspect_get_arch (0x1eb) request length 56 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/cs/root
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+virt-customize: debug: running command:
+exec >>'/tmp/builder.log' 2>&1
+
+
+truncate -s 0 /etc/machine-id
+
+guestfsd: => inspect_get_arch (0x1eb) took 0.12 secs
+guestfsd: <= sh (0x6f) request length 108 bytes
+commandrvf: stdout=n stderr=n flags=0x0
+commandrvf: mount --bind /dev /sysroot/dev
+commandrvf: stdout=n stderr=n flags=0x0
+commandrvf: mount --bind /dev/pts /sysroot/dev/pts
+commandrvf: stdout=n stderr=n flags=0x0
+commandrvf: mount --bind /proc /sysroot/proc
+commandrvf: stdout=n stderr=n flags=0x0
+commandrvf: mount --bind /sys/fs/selinux /sysroot/selinux
+mount: /sysroot/selinux: mount point does not exist.
+       dmesg(1) may have more information after failed mount system call.
+commandrvf: stdout=n stderr=n flags=0x0
+commandrvf: mount --bind /sys /sysroot/sys
+commandrvf: stdout=n stderr=n flags=0x0
+commandrvf: mount --bind /sys/fs/selinux /sysroot/sys/fs/selinux
+mount: /sysroot/sys/fs/selinux: mount point does not exist.
+       dmesg(1) may have more information after failed mount system call.
+commandrvf: stdout=y stderr=y flags=0x40000
+commandrvf: /bin/sh -c "exec >>'/tmp/builder.log' 2>&1
+
+
+truncate -s 0 /etc/machine-id
+"
+commandrvf: stdout=n stderr=n flags=0x0
+commandrvf: umount /sysroot/sys
+commandrvf: stdout=n stderr=n flags=0x0
+commandrvf: umount /sysroot/proc
+commandrvf: stdout=n stderr=n flags=0x0
+commandrvf: umount /sysroot/dev/pts
+commandrvf: stdout=n stderr=n flags=0x0
+commandrvf: umount /sysroot/dev
+[  46.9] Installing firstboot command: sync
+guestfsd: => sh (0x6f) took 0.58 secs
+guestfsd: <= inspect_get_type (0x1e3) request length 56 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/cs/root
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+guestfsd: => inspect_get_type (0x1e3) took 0.14 secs
+guestfsd: <= inspect_get_distro (0x1e4) request length 56 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/cs/root
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+guestfsd: => inspect_get_distro (0x1e4) took 0.12 secs
+guestfsd: <= inspect_get_major_version (0x1e9) request length 56 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/cs/root
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+guestfsd: => inspect_get_major_version (0x1e9) took 0.13 secs
+guestfsd: <= mkdir_p (0x21) request length 68 bytes
+guestfsd: => mkdir_p (0x21) took 0.01 secs
+guestfsd: <= mkdir_p (0x21) request length 76 bytes
+guestfsd: => mkdir_p (0x21) took 0.00 secs
+guestfsd: <= internal_write (0xf6) request length 1184 bytes
+guestfsd: => internal_write (0xf6) took 0.00 secs
+guestfsd: <= chmod (0x22) request length 84 bytes
+guestfsd: => chmod (0x22) took 0.00 secs
+guestfsd: <= is_dir (0x26) request length 68 bytes
+chroot: /sysroot: running 'is_dir: /etc/systemd/system'
+guestfsd: => is_dir (0x26) took 0.03 secs
+guestfsd: <= mkdir_p (0x21) request length 68 bytes
+guestfsd: => mkdir_p (0x21) took 0.01 secs
+guestfsd: <= internal_write (0xf6) request length 380 bytes
+guestfsd: => internal_write (0xf6) took 0.01 secs
+guestfsd: <= mkdir_p (0x21) request length 88 bytes
+guestfsd: => mkdir_p (0x21) took 0.01 secs
+guestfsd: <= ln_sf (0xa7) request length 144 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: ln -sf -- /usr/lib/systemd/system/guestfs-firstboot.service /sysroot/etc/systemd/system/multi-user.target.wants
+guestfsd: => ln_sf (0xa7) took 0.05 secs
+guestfsd: <= is_file (0x25) request length 92 bytes
+chroot: /sysroot: running 'is_file: /usr/lib/systemd/system/firstboot.service'
+guestfsd: => is_file (0x25) took 0.03 secs
+guestfsd: <= rm_f (0x16f) request length 112 bytes
+guestfsd: => rm_f (0x16f) took 0.00 secs
+guestfsd: <= is_dir (0x26) request length 60 bytes
+chroot: /sysroot: running 'is_dir: /etc/rc.d'
+guestfsd: => is_dir (0x26) took 0.02 secs
+guestfsd: <= is_dir (0x26) request length 60 bytes
+chroot: /sysroot: running 'is_dir: /etc/init.d'
+guestfsd: => is_dir (0x26) took 0.02 secs
+guestfsd: <= internal_write (0xf6) request length 96 bytes
+guestfsd: => internal_write (0xf6) took 0.00 secs
+guestfsd: <= chmod (0x22) request length 92 bytes
+[  47.8] SELinux relabelling
+guestfsd: => chmod (0x22) took 0.00 secs
+guestfsd: <= is_file (0x25) request length 72 bytes
+chroot: /sysroot: running 'is_file: /usr/sbin/load_policy'
+guestfsd: => is_file (0x25) took 0.03 secs
+guestfsd: <= is_file (0x25) request length 68 bytes
+chroot: /sysroot: running 'is_file: /etc/selinux/config'
+guestfsd: => is_file (0x25) took 0.03 secs
+guestfsd: <= internal_feature_available (0x1ca) request length 60 bytes
+guestfsd: => internal_feature_available (0x1ca) took 0.00 secs
+guestfsd: <= aug_init (0x10) request length 52 bytes
+guestfsd: => aug_init (0x10) took 5.04 secs
+guestfsd: <= aug_rm (0x16) request length 128 bytes
+guestfsd: => aug_rm (0x16) took 0.15 secs
+guestfsd: <= aug_load (0x1b) request length 40 bytes
+guestfsd: => aug_load (0x1b) took 0.53 secs
+guestfsd: <= aug_match (0x18) request length 64 bytes
+guestfsd: => aug_match (0x18) took 0.00 secs
+guestfsd: <= aug_match (0x18) request length 108 bytes
+guestfsd: => aug_match (0x18) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 108 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 108 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 108 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 108 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 112 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_match (0x18) request length 96 bytes
+guestfsd: => aug_match (0x18) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 100 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_match (0x18) request length 92 bytes
+guestfsd: => aug_match (0x18) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_match (0x18) request length 88 bytes
+guestfsd: => aug_match (0x18) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 88 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_match (0x18) request length 96 bytes
+guestfsd: => aug_match (0x18) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 100 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_match (0x18) request length 92 bytes
+guestfsd: => aug_match (0x18) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_match (0x18) request length 88 bytes
+guestfsd: => aug_match (0x18) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_match (0x18) request length 88 bytes
+guestfsd: => aug_match (0x18) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 92 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_match (0x18) request length 96 bytes
+guestfsd: => aug_match (0x18) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 100 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 100 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 100 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 100 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_match (0x18) request length 96 bytes
+guestfsd: => aug_match (0x18) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 96 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 100 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_match (0x18) request length 80 bytes
+guestfsd: => aug_match (0x18) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 80 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 80 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 80 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 80 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 84 bytes
+augeas failed to parse /etc/profile:
+ error "Syntax error" at line 25 char 0 in lens /usr/share/augeas/lenses/dist/shellvars.aug:251.12-.60:
+augeas failed to parse /etc/profile.d/80-systemd-osc-context.sh:
+ error "Syntax error" at line 97 char 4 in lens /usr/share/augeas/lenses/dist/shellvars.aug:251.12-.60:
+augeas failed to parse /etc/profile.d/colorgrep.sh:
+ error "Syntax error" at line 5 char 5 in lens /usr/share/augeas/lenses/dist/shellvars.aug:251.12-.60:
+augeas failed to parse /etc/profile.d/colorls.sh:
+ error "Syntax error" at line 9 char 7 in lens /usr/share/augeas/lenses/dist/shellvars.aug:251.12-.60:
+augeas failed to parse /etc/profile.d/colorxzgrep.sh:
+ error "Syntax error" at line 3 char 5 in lens /usr/share/augeas/lenses/dist/shellvars.aug:251.12-.60:
+augeas failed to parse /etc/profile.d/colorzgrep.sh:
+ error "Syntax error" at line 4 char 5 in lens /usr/share/augeas/lenses/dist/shellvars.aug:251.12-.60:
+augeas failed to parse /etc/profile.d/debuginfod.sh:
+ error "Syntax error" at line 9 char 19 in lens /usr/share/augeas/lenses/dist/shellvars.aug:251.12-.60:
+augeas failed to parse /etc/profile.d/gawk.sh:
+ error "Syntax error" at line 7 char 1 in lens /usr/share/augeas/lenses/dist/shellvars.aug:251.12-.60:
+augeas failed to parse /etc/profile.d/lang.sh:
+ error "Syntax error" at line 33 char 16 in lens /usr/share/augeas/lenses/dist/shellvars.aug:251.12-.60:
+augeas failed to parse /etc/profile.d/vim.sh:
+ error "Syntax error" at line 3 char 7 in lens /usr/share/augeas/lenses/dist/shellvars.aug:251.12-.60:
+augeas failed to parse /etc/profile.d/which2.sh:
+ error "Syntax error" at line 5 char 13 in lens /usr/share/augeas/lenses/dist/shellvars.aug:251.12-.60:
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_ls (0x1c) request length 72 bytes
+guestfsd: => aug_ls (0x1c) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 80 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_get (0x13) request length 84 bytes
+guestfsd: => aug_get (0x13) took 0.00 secs
+guestfsd: <= aug_close (0x1a) request length 40 bytes
+guestfsd: => aug_close (0x1a) took 0.13 secs
+guestfsd: <= is_file (0x25) request length 100 bytes
+chroot: /sysroot: running 'is_file: /etc/selinux/targeted/contexts/files/file_contexts'
+guestfsd: => is_file (0x25) took 0.04 secs
+guestfsd: <= grep (0x97) request length 132 bytes
+commandrvf: stdout=y stderr=y flags=0x20004
+commandrvf: grep -F vdagentd.\pid
+guestfsd: => grep (0x97) took 0.04 secs
+guestfsd: <= mountpoints (0x93) request length 40 bytes
+command: lvm 'lvs' '-o' 'vg_name,lv_name' '-S' 'lv_role=public && lv_skip_activation!=yes' '--noheadings' '--separator' '/'
+command: lvm returned 0
+command: lvm: stdout:
+  cs/root
+  cs/swap
+guestfsd: => mountpoints (0x93) took 0.13 secs
+guestfsd: <= setfiles (0x207) request length 124 bytes
+command: setfiles '-m'
+command: setfiles returned 255
+command: setfiles: stderr:
+usage:  setfiles [-diIDlmnpqvACEFUWT] [-e excludedir] [-r alt_root_path] [-c policyfile] spec_file pathname...
+usage:  setfiles [-diIDlmnpqvACEFUWT] [-e excludedir] [-r alt_root_path] [-c policyfile] spec_file -f filename
+usage:  setfiles -s [-diIDlmnpqvAFUWT] spec_file
+command: setfiles '-C'
+command: setfiles returned 255
+command: setfiles: stderr:
+usage:  setfiles [-diIDlmnpqvACEFUWT] [-e excludedir] [-r alt_root_path] [-c policyfile] spec_file pathname...
+usage:  setfiles [-diIDlmnpqvACEFUWT] [-e excludedir] [-r alt_root_path] [-c policyfile] spec_file -f filename
+usage:  setfiles -s [-diIDlmnpqvAFUWT] spec_file
+command: setfiles '-A'
+command: setfiles returned 255
+command: setfiles: stderr:
+usage:  setfiles [-diIDlmnpqvACEFUWT] [-e excludedir] [-r alt_root_path] [-c policyfile] spec_file pathname...
+usage:  setfiles [-diIDlmnpqvACEFUWT] [-e excludedir] [-r alt_root_path] [-c policyfile] spec_file -f filename
+usage:  setfiles -s [-diIDlmnpqvAFUWT] spec_file
+command: setfiles '-T'
+command: setfiles returned 255
+command: setfiles: stderr:
+setfiles: option requires an argument -- 'T'
+usage:  setfiles [-diIDlmnpqvACEFUWT] [-e excludedir] [-r alt_root_path] [-c policyfile] spec_file pathname...
+usage:  setfiles [-diIDlmnpqvACEFUWT] [-e excludedir] [-r alt_root_path] [-c policyfile] spec_file -f filename
+usage:  setfiles -s [-diIDlmnpqvAFUWT] spec_file
+command: setfiles '-e' '/sysroot/dev' '-e' '/sysroot/proc' '-e' '/sysroot/selinux' '-e' '/sysroot/sys' '-m' '-C' '-A' '-T' '0' '-r' '/sysroot' '-v' '/sysroot/etc/selinux/targeted/contexts/files/file_contexts' '/sysroot/' '/sysroot/boot'
+command: setfiles returned 0
+command: setfiles: stdout:
+Relabeled /sysroot/run from system_u:object_r:root_t:s0 to system_u:object_r:var_run_t:s0
+Relabeled /sysroot/etc/systemd/system/multi-user.target.wants/guestfs-firstboot.service from <no context> to system_u:object_r:systemd_unit_file_t:s0
+Relabeled /sysroot/usr/lib/virt-sysprep from <no context> to system_u:object_r:lib_t:s0
+Relabeled /sysroot/usr/lib/virt-sysprep/scripts from <no context> to system_u:object_r:bin_t:s0
+Relabeled /sysroot/usr/lib/virt-sysprep/scripts/5000-0001-sync from <no context> to system_u:object_r:bin_t:s0
+Relabeled /sysroot/usr/lib/virt-sysprep/firstboot.sh from <no context> to system_u:object_r:virtd_exec_t:s0
+Relabeled /sysroot/usr/lib/systemd/system/guestfs-firstboot.service from <no context> to system_u:object_r:systemd_unit_file_t:s0
+Relabeled /sysroot/tmp from system_u:object_r:root_t:s0 to system_u:object_r:tmp_t:s0
+command: setfiles: stderr:
+Can't stat exclude path "/sysroot/selinux", No such file or directory - ignoring.
+setfiles: /sysroot/etc/selinux/targeted/contexts/files/file_contexts.bin:  Regex version mismatch, expected: 10.49 2026-09-28 actual: 10.47 2025-10-21
+setfiles: /sysroot/etc/selinux/targeted/contexts/files/file_contexts.homedirs.bin:  Regex version mismatch, expected: 10.49 2026-09-28 actual: 10.47 2025-10-21
+guestfsd: => setfiles (0x207) took 20.51 secs
+guestfsd: <= rm_f (0x16f) request length 60 bytes
+guestfsd: => rm_f (0x16f) took 0.00 secs
+guestfsd: <= download (0x43) request length 60 bytes
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /tmp/builder.log
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /tmp/builder.log
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+guestfsd: => download (0x43) took 0.25 secs
+guestfsd: <= debug (0x4c) request length 84 bytes
+commandrvf: stdout=e stderr=y flags=0x10000
+commandrvf: /bin/sh -c "fuser -k /sysroot"
+guestfsd: error: 
+virt-customize: warning: Guestfs.Error("debug: ") (ignored)
+guestfsd: => debug (0x4c) took 0.08 secs
+guestfsd: <= ping_daemon (0x5c) request length 40 bytes
+guestfsd: => ping_daemon (0x5c) took 0.00 secs
+guestfsd: <= umount_all (0x2f) request length 40 bytes
+umount-all: /proc/mounts: fsname=/dev/root dir=/ type=ext2 opts=rw,noatime freq=0 passno=0
+umount-all: /proc/mounts: fsname=/proc dir=/proc type=proc opts=rw,relatime freq=0 passno=0
+umount-all: /proc/mounts: fsname=/sys dir=/sys type=sysfs opts=rw,relatime freq=0 passno=0
+umount-all: /proc/mounts: fsname=/dev dir=/dev type=devtmpfs opts=rw,relatime,size=602856k,nr_inodes=150714,mode=755,inode64 freq=0 passno=0
+umount-all: /proc/mounts: fsname=/dev/pts dir=/dev/pts type=devpts opts=rw,relatime,mode=600,ptmxmode=000 freq=0 passno=0
+umount-all: /proc/mounts: fsname=shmfs dir=/dev/shm type=tmpfs opts=rw,relatime,inode64 freq=0 passno=0
+umount-all: /proc/mounts: fsname=tmpfs dir=/run type=tmpfs opts=rw,nosuid,relatime,size=244816k,mode=755,inode64 freq=0 passno=0
+umount-all: /proc/mounts: fsname=/dev/mapper/cs-root dir=/sysroot type=ext4 opts=rw,relatime freq=0 passno=0
+umount-all: /proc/mounts: fsname=/dev/sda2 dir=/sysroot/boot type=ext4 opts=rw,relatime freq=0 passno=0
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: umount /sysroot/boot
+[   68.154593] EXT4-fs (sda2): unmounting filesystem cc41a59f-a178-4bae-af1e-88aee9aa1c31.
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: umount /sysroot
+[   68.711387] EXT4-fs (dm-0): unmounting filesystem 21e8b0a2-8c4a-428a-8bae-9f500b9c034f.
+[  76.7] Finishing off
+guestfsd: => umount_all (0x2f) took 0.84 secs
+guestfsd: <= internal_autosync (0x11a) request length 40 bytes
+umount-all: /proc/mounts: fsname=/dev/root dir=/ type=ext2 opts=rw,noatime freq=0 passno=0
+umount-all: /proc/mounts: fsname=/proc dir=/proc type=proc opts=rw,relatime freq=0 passno=0
+umount-all: /proc/mounts: fsname=/sys dir=/sys type=sysfs opts=rw,relatime freq=0 passno=0
+umount-all: /proc/mounts: fsname=/dev dir=/dev type=devtmpfs opts=rw,relatime,size=602856k,nr_inodes=150714,mode=755,inode64 freq=0 passno=0
+umount-all: /proc/mounts: fsname=/dev/pts dir=/dev/pts type=devpts opts=rw,relatime,mode=600,ptmxmode=000 freq=0 passno=0
+umount-all: /proc/mounts: fsname=shmfs dir=/dev/shm type=tmpfs opts=rw,relatime,inode64 freq=0 passno=0
+umount-all: /proc/mounts: fsname=tmpfs dir=/run type=tmpfs opts=rw,nosuid,relatime,size=244816k,mode=755,inode64 freq=0 passno=0
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/sdb
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+commandrvf: stdout=n stderr=y flags=0x0
+commandrvf: udevadm --debug settle -E /dev/sda
+Loaded shared library 'libselinux.so.1' via dlopen().
+Failed to determine unit we run in, ignoring: No data available
+varlink: Setting state idle-client
+udev: Sending message: {"method":"io.systemd.service.Ping"}
+udev: Changing state idle-client -> calling
+udev: Received message: {}
+udev: Changing state calling -> called
+udev: Changing state called -> idle-client
+udev: Changing state idle-client -> disconnected
+fsync /dev/sda
+libguestfs: calling virDomainDestroy flags=VIR_DOMAIN_DESTROY_GRACEFUL
+libguestfs: closing guestfs handle 0x563939055090 (state 0)
+libguestfs: command: run: rm
+libguestfs: command: run: \ -rf /tmp/libguestfs7pTeC8
+libguestfs: command: run: rm
+libguestfs: command: run: \ -rf /tmp/libguestfsBSDZjC
+> 
+
+~/Dropbox/Sources/vm_tools_and_automations/fedora_vm main !1 ?2 ........................................................................................... INT 17:20:54
+> 
+
+
