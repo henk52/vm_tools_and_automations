@@ -13,8 +13,8 @@ set -euo pipefail
 source "$(dirname "$0")/common_all.sh"
 source "$(dirname "$0")/common_base_vm.sh"
 
-NEW_VM_NAME="${1:-}"
-SOURCE_QCOW_FILE="${2:-}"
+SOURCE_QCOW_FILE="${1:-}"
+NEW_VM_NAME="${2:-}"
 
 # This is expected to already exist in the VM.
 DEV_USER_NAME="llm"
