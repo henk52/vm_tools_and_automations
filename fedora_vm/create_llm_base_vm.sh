@@ -16,7 +16,7 @@ source "$(dirname "$0")/common_base_vm.sh"
 SOURCE_QCOW_FILE="${1:-}"
 NEW_VM_NAME="${2:-}"
 
-# This is expected to already exist in the VM.
+# Created by the cloud-init "users" block below.
 DEV_USER_NAME="llm"
 
 if [[ -z "$NEW_VM_NAME" || -z "$SOURCE_QCOW_FILE" ]]; then
@@ -79,6 +79,14 @@ EOF
 
 cat > "$CLOUD_INIT_DIR/user-data" <<EOF
 #cloud-config
+
+users:
+  - name: ${DEV_USER_NAME}
+    lock_passwd: true
+    shell: /bin/bash
+    sudo: false
+    ssh_authorized_keys:
+      - $(cat "$LLM_SSH_PUB")
 
 write_files:
   # Written to /root, not /home/llm: the write-files module runs before the
@@ -143,10 +151,19 @@ virt-install \
 
 echo
 echo "==> Waiting for cloud-init to finish provisioning and '$LLM_VM_NAME' to shut off..."
+echo "    Watch progress with: virsh console $LLM_VM_NAME"
+WAIT_TIMEOUT_S="${WAIT_TIMEOUT_S:-3600}"
+SECONDS=0
 while true; do
     state=$(virsh domstate "$LLM_VM_NAME" 2>/dev/null || echo "unknown")
     [[ "$state" == "shut off" ]] && break
-    echo "    VM state: $state — waiting 10s..."
+    if (( SECONDS >= WAIT_TIMEOUT_S )); then
+        echo "ERROR: '$LLM_VM_NAME' still '$state' after ${WAIT_TIMEOUT_S}s." >&2
+        echo "       Inspect with: virsh console $LLM_VM_NAME" >&2
+        echo "       or: virsh destroy $LLM_VM_NAME && sudo virt-cat -d $LLM_VM_NAME /var/log/cloud-init-output.log" >&2
+        exit 1
+    fi
+    echo "    VM state: $state (${SECONDS}s) - waiting 10s..."
     sleep 10
 done
 
