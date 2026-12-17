@@ -1,9 +1,15 @@
 # Fedora VM
 
+#### Base image creation
+
 - sudo ./create_base_vm.sh
   - ./destroy_base_vm.sh
 - ./virt_cloud_builder.sh ks_fedora_minimal base_fedora_minimal
   - sudo rm /var/lib/libvirt/images/base/base_fedora_minimal.qcow2
+
+
+#### GUI VM creation
+
 - ./create_dev_gui_vm.sh base_fedora_minimal.qcow2 base_dev_gui
   - ~32 min
   - ./destroy_base_vm.sh base_dev_gui
@@ -14,10 +20,13 @@
   - ssh -i vm_devops -o IdentitiesOnly=yes devops@192.168.122.73
 - ./sync_to_vm.sh extra_llm_files 192.168.122.73 test
 
-- ./virt_cloud_builder.sh llm_fedora llm_fedora_base
-- ./create_dev_gui_vm.sh dev_gui llm_fedora_base.qcow2
-- ./clone_llm_base_vm.sh gui_vm dev_gui
-- ./run_vm.sh gui_vm
+
+#### LLM VM Creation
+
+- ./create_llm_base_vm.sh base_fedora_minimal.qcow2 base_llm
+- ./clone_base_vm.sh base_llm llm_vm
+- ./run_vm.sh llm_vm
+- virsh -c qemu:///system domifaddr llm_vm
 
 sudo usermod -aG libvirt hck
 
