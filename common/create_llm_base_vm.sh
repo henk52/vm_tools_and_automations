@@ -2,7 +2,7 @@
 
 # Create a base VM for LLM development.
 
-# Example: ./create_llm_base_vm.sh llm_fedora ks_fedora_minimal.qcow2
+# Example: ../common/create_llm_base_vm.sh ks_fedora_minimal.qcow2 llm_fedora
 
 # Uses the VM defined in common_base_vm.sh
 #  generates an .iso file with the instructions to install the required tools.
@@ -11,7 +11,7 @@
 set -euo pipefail
 
 source "$(dirname "$0")/common_all.sh"
-source "$(dirname "$0")/common_base_vm.sh"
+source "./variant_vm_definitions.sh"
 
 SOURCE_QCOW_FILE="${1:-}"
 NEW_VM_NAME="${2:-}"
@@ -46,7 +46,7 @@ LLM_SSH_PUB="${LLM_SSH_KEY}.pub"
 
 
 # Verify prerequisites
-for cmd in virt-install virsh xorriso qemu-img virt-cat zip; do
+for cmd in python3 qemu-img virsh virt-cat virt-install xorriso zip; do
     command -v "$cmd" &>/dev/null || { echo "ERROR: $cmd not found."; exit 1; }
 done
 [[ -f "$BASE_IMAGE_PATH" ]] || { echo "ERROR: base image not found: $BASE_IMAGE_PATH (run create_base_vm.sh + virt-cloud-builder.sh first)"; exit 1; }
@@ -77,6 +77,66 @@ instance-id: ${LLM_VM_NAME}
 local-hostname: ${LLM_VM_NAME}
 EOF
 
+# In-VM provisioning script, run as root by cloud-init runcmd.
+# "set -e" stops at the first failed step. cloud-init then records the failure
+# in result.json, and the marker files show how far the script got.
+PROVISION_MARKER_DIR="/var/lib/vm-provision"
+cat > "$CLOUD_INIT_DIR/provision.sh" <<'PROVISION'
+#!/usr/bin/env bash
+set -euo pipefail
+
+DEV_USER="$1"
+MARKER_DIR="$2"
+mkdir -p "$MARKER_DIR"
+rm -f "$MARKER_DIR"/*
+
+step() { echo "==> [provision] $*"; }
+
+step "Checking internet access (DNS, routing, TLS)"
+# Any HTTP response counts as success. Retries cover a slow network start.
+for url in https://awscli.amazonaws.com https://dl.k8s.io https://claude.ai https://antigravity.google; do
+    curl -sS -o /dev/null --max-time 20 --retry 10 --retry-delay 5 --retry-all-errors \
+         --write-out "    HTTP %{http_code} from $url\n" "$url"
+done
+touch "$MARKER_DIR/network-ok"
+
+WORK_DIR="$(mktemp -d)"
+cd "$WORK_DIR"
+
+step "Installing AWS CLI"
+curl -fsSL -o awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
+unzip -q awscliv2.zip
+./aws/install --update
+/usr/local/bin/aws --version
+
+step "Installing kubectl"
+KUBECTL_VERSION="$(curl -fsSL https://dl.k8s.io/release/stable.txt)"
+curl -fsSLO "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+curl -fsSLO "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl.sha256"
+echo "$(cat kubectl.sha256)  kubectl" | sha256sum --check
+install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+/usr/local/bin/kubectl version --client
+
+step "Unpacking extra_llm_files for $DEV_USER"
+install -o "$DEV_USER" -g "$DEV_USER" -m 0600 /root/extra_llm_files.zip "/home/$DEV_USER/extra_llm_files.zip"
+rm -f /root/extra_llm_files.zip
+sudo -u "$DEV_USER" -i bash -c 'unzip -o -q ~/extra_llm_files.zip -d ~ && rm -f ~/extra_llm_files.zip'
+
+step "Installing Claude Code"
+sudo -u "$DEV_USER" -i bash -c 'set -o pipefail; curl -fsSL https://claude.ai/install.sh | bash'
+sudo -u "$DEV_USER" -i bash -c '~/.local/bin/claude --version'
+
+step "Installing Antigravity CLI"
+sudo -u "$DEV_USER" -i bash -c 'set -o pipefail; curl -fsSL https://antigravity.google/cli/install.sh | bash'
+sudo -u "$DEV_USER" -i bash -c 'cp ~/.claude/CLAUDE.md ~/.gemini/GEMINI.md'
+
+cd /
+rm -rf "$WORK_DIR"
+date -Is > "$MARKER_DIR/done"
+step "Provisioning finished"
+PROVISION
+PROVISION_B64="$(base64 -w0 "$CLOUD_INIT_DIR/provision.sh")"
+
 cat > "$CLOUD_INIT_DIR/user-data" <<EOF
 #cloud-config
 
@@ -84,7 +144,6 @@ users:
   - name: ${DEV_USER_NAME}
     lock_passwd: true
     shell: /bin/bash
-    sudo: false
     ssh_authorized_keys:
       - $(cat "$LLM_SSH_PUB")
 
@@ -96,16 +155,15 @@ write_files:
     encoding: b64
     permissions: '0600'
     content: ${EXTRA_LLM_FILES_B64}
+  - path: /root/provision.sh
+    encoding: b64
+    permissions: '0700'
+    content: ${PROVISION_B64}
 
-# Install the Claude Code CLI as the unprivileged llm user.
+# Install AWS CLI, kubectl, Claude Code and the Antigravity CLI.
+# A failure makes cloud-init report an error; power_state still runs.
 runcmd:
-  - curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip" && unzip -q awscliv2.zip && ./aws/install --update
-  - curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" && install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
-  - cp /root/extra_llm_files.zip /home/${DEV_USER_NAME}/extra_llm_files.zip && chown ${DEV_USER_NAME}:${DEV_USER_NAME} /home/${DEV_USER_NAME}/extra_llm_files.zip
-  - sudo -u ${DEV_USER_NAME} -i bash -c "unzip -o -q ~/extra_llm_files.zip -d ~ && rm -f ~/extra_llm_files.zip"
-  - sudo -u ${DEV_USER_NAME} -i bash -c "curl -fsSL https://claude.ai/install.sh | bash"
-  - sudo -u ${DEV_USER_NAME} -i bash -c "curl -fsSL https://antigravity.google/cli/install.sh | bash"
-  - sudo -u ${DEV_USER_NAME} -i bash -c "cp ~/.claude/CLAUDE.md ~/.gemini/GEMINI.md"
+  - [bash, /root/provision.sh, ${DEV_USER_NAME}, ${PROVISION_MARKER_DIR}]
 
 # Shut down once provisioning is done. The VM gets transferred to another
 # system after this, and this lets the build script detect completion the
@@ -150,35 +208,13 @@ virt-install \
     --noautoconsole
 
 echo
-echo "==> Waiting for cloud-init to finish provisioning and '$LLM_VM_NAME' to shut off..."
-echo "    Watch progress with: virsh console $LLM_VM_NAME"
-WAIT_TIMEOUT_S="${WAIT_TIMEOUT_S:-3600}"
-SECONDS=0
-while true; do
-    state=$(virsh domstate "$LLM_VM_NAME" 2>/dev/null || echo "unknown")
-    [[ "$state" == "shut off" ]] && break
-    if (( SECONDS >= WAIT_TIMEOUT_S )); then
-        echo "ERROR: '$LLM_VM_NAME' still '$state' after ${WAIT_TIMEOUT_S}s." >&2
-        echo "       Inspect with: virsh console $LLM_VM_NAME" >&2
-        echo "       or: virsh destroy $LLM_VM_NAME && sudo virt-cat -d $LLM_VM_NAME /var/log/cloud-init-output.log" >&2
-        exit 1
-    fi
-    echo "    VM state: $state (${SECONDS}s) - waiting 10s..."
-    sleep 10
-done
+wait_for_vm_shutoff "$LLM_VM_NAME" "${WAIT_TIMEOUT_S:-3600}"
 
-# Read cloud-init's final status straight off the disk (no boot needed) to
-# confirm provisioning actually succeeded, not just that it ran to completion.
-echo "==> Verifying cloud-init completed successfully..."
-CLOUD_INIT_RESULT="$(sudo virt-cat -d "$LLM_VM_NAME" /var/lib/cloud/data/result.json 2>/dev/null || true)"
-if [[ -z "$CLOUD_INIT_RESULT" ]]; then
-    echo "WARNING: could not read cloud-init result.json; inspect with: sudo virt-cat -d $LLM_VM_NAME /var/log/cloud-init-output.log"
-elif grep -qE '"errors":[[:space:]]*\[\]' <<< "$CLOUD_INIT_RESULT"; then
-    echo "    cloud-init finished with no errors."
-else
-    echo "WARNING: cloud-init reported errors: $CLOUD_INIT_RESULT"
-    echo "         Inspect with: sudo virt-cat -d $LLM_VM_NAME /var/log/cloud-init-output.log"
-fi
+# Read the result straight off the disk (no boot needed). Stops the script
+# before sysprep if cloud-init failed or the VM had no internet access.
+verify_cloud_init "$LLM_VM_NAME" \
+    "${PROVISION_MARKER_DIR}/network-ok" \
+    "${PROVISION_MARKER_DIR}/done"
 
 echo "==> eject iso"
 virsh change-media $LLM_VM_NAME sda --eject --config

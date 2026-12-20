@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
 
-# create-fedora-vm.sh
-# Hands-off KVM guest install of Fedora (minimal + sshd)
-# via virt-install + kickstart injected directly into the initrd.
+# create_base_vm.sh
 #
+# This must be started in the directory of the release you want to generate.
+#  e.g cd fedora; ../common/create_base_vm.sh
 # Usage:  sudo ./create-base_vm.sh
 # ---------------------------------------------------------------
 
 set -euo pipefail
 
 source "$(dirname "$0")/common_all.sh"
-source "$(dirname "$0")/common_base_vm.sh"
+source "./variant_vm_definitions.sh"
 
 # ── Adjust these variables ──────────────────────────────────────
 VCPUS=2
 MEM_MB=8192
 DISK_GB=32
-DISK_PATH="/var/lib/libvirt/images/${VM_NAME}.qcow2"
+DISK_PATH="${DISK_BASE_PATH}/${VM_NAME}.qcow2"
 BRIDGE="virbr0"           # or your custom bridge, e.g. br0
-KS_FILE="$(dirname "$0")/ks.cfg"   # path to the kickstart file
+KS_FILE="./ks.cfg"   # path to the kickstart file
 # ────────────────────────────────────────────────────────────────
 
 # Verify prerequisites
@@ -28,14 +28,7 @@ done
 [[ -f "$ISO"     ]] || { echo "ERROR: ISO not found: $ISO";     exit 1; }
 [[ -f "$KS_FILE" ]] || { echo "ERROR: Kickstart not found: $KS_FILE"; exit 1; }
 
-# TODO sudo apt install libosinfo-bin
-# TODO test the osinfor-query exists
-if ! osinfo-query os short-id="$OS_VARIANT" &>/dev/null 2>&1; then
-    FALLBACK_OS_VARIANT="fedora-unknown"
-    echo "WARNING: osinfo-db does not know '$OS_VARIANT'; falling back to ${FALLBACK_OS_VARIANT}"
-    echo "         Run: sudo osinfo-db-import --local \$(osinfo-db-tools --version) to update."
-    OS_VARIANT="${FALLBACK_OS_VARIANT}"
-fi
+set_valid_os_variant
 
 echo "==> Creating VM: $VM_NAME"
 echo "    ISO      : $ISO"
@@ -72,13 +65,4 @@ virt-install \
 
 
 # Wait for the installer to finish and the VM to shut off (--noreboot ensures this)
-echo
-echo "==> Waiting for installation to complete (VM will shut off when done)..."
-while true; do
-    state=$(virsh domstate "$VM_NAME" 2>/dev/null || echo "unknown")
-    [[ "$state" == "shut off" ]] && break
-    echo "    VM state: $state — waiting 10s..."
-    sleep 10
-done
-
-echo "==> Installation complete."
+wait_for_vm_shutoff "$VM_NAME"

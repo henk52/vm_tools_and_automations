@@ -12,13 +12,7 @@ ISO="/var/lib/libvirt/images/Fedora-Server-dvd-x86_64-45-1.4.iso"
 # osinfo-query os | grep -i fedora
 OS_VARIANT="fedora43"
 
-VM_NAME="ks_fedora_minimal"
+# Set the OS to this, if the OS_VARIANT is not supports.
+FALLBACK_OS_VARIANT="fedora-unknown"
 
-function set_valid_os_variant() {
-    if ! osinfo-query os short-id="$OS_VARIANT" &>/dev/null 2>&1; then
-        FALLBACK_OS_VARIANT="fedora-unknown"
-        echo "WARNING: osinfo-db does not know '$OS_VARIANT'; falling back to ${FALLBACK_OS_VARIANT}"
-        echo "         Run: sudo osinfo-db-import --local \$(osinfo-db-tools --version) to update."
-        OS_VARIANT="${FALLBACK_OS_VARIANT}"
-    fi
-}
+VM_NAME="ks_fedora_minimal"

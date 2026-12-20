@@ -2,6 +2,15 @@
 
 ## Introduction
 
+
+- sudo ../common/create_base_vm.sh
+- ../common/virt_cloud_builder.sh ks_centos_minimal base_centos_minimal
+- ../common/create_llm_base_vm.sh base_centos_minimal.qcow2 base_centos_llm
+- ../common/clone_base_vm.sh base_centos_llm centos_llm_vm
+- ../common/run_vm.sh centos_llm_vm
+- ../common/connect_devops.sh centos_llm_vm cadm
+
+
 ### Purpose
 
 Autogenerate VMs to be used for LLM VMs

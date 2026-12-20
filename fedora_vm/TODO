@@ -1,3 +1,4 @@
+- make DISK_SIZE optional in the create_base_vm.sh
 - add configuration of zsh
 - add .zshrc to workspace and add an optional include in ~devops/.zshrc
 - increase resources for gui_vm
@@ -8,3 +9,11 @@
 
 - Once on Fedora switch the ext4 partitions to xfs in ks.cfg
   - Ubuntu 22 does not understand fedora 44 xfs
+
+
+
+switch betweens windows, not applications
+gsettings set org.gnome.desktop.wm.keybindings switch-applications "[]"
+gsettings set org.gnome.desktop.wm.keybindings switch-applications-backward "[]"
+gsettings set org.gnome.desktop.wm.keybindings switch-windows "['<Alt>Tab']"
+gsettings set org.gnome.desktop.wm.keybindings switch-windows-backward "['<Shift><Alt>Tab']"

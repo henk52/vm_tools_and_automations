@@ -2,9 +2,9 @@
 
 #### Base image creation
 
-- sudo ./create_base_vm.sh
-  - ./destroy_base_vm.sh
-- ./virt_cloud_builder.sh ks_fedora_minimal base_fedora_minimal
+- sudo ../common/create_base_vm.sh
+  - ../common/destroy_base_vm.sh
+- ../common/virt_cloud_builder.sh ks_fedora_minimal base_fedora_minimal
   - sudo rm /var/lib/libvirt/images/base/base_fedora_minimal.qcow2
 
 
@@ -23,9 +23,12 @@
 
 #### LLM VM Creation
 
-- ./create_llm_base_vm.sh base_fedora_minimal.qcow2 base_llm
-- ./clone_base_vm.sh base_llm llm_vm
-- ./run_vm.sh llm_vm
+- ../common/create_llm_base_vm.sh base_fedora_minimal.qcow2 base_llm
+  - Fails if cloud-init reports errors or the VM has no internet access.
+  - Wait timeout: `WAIT_TIMEOUT_S` (default 3600).
+  - Provisioning log in the VM: `sudo virt-cat -d base_llm /var/log/cloud-init-output.log`
+- ../common/clone_base_vm.sh base_llm llm_vm
+- ../common/run_vm.sh llm_vm
 - virsh -c qemu:///system domifaddr llm_vm
 
 sudo usermod -aG libvirt hck

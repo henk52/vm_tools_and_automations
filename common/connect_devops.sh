@@ -2,10 +2,10 @@
 
 set -euo pipefail
 
-script_dir="$(dirname "$0")"
+script_dir="${PWD}"
 
 
-source "${script_dir}/common_all.sh"
+source "$(dirname "$0")/common_all.sh"
 
 ACTUAL_VM_NAME="${1:-"gui_vm"}"
 ACTUAL_USER_NAME="${2:-"devops"}"

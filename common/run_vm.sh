@@ -5,7 +5,7 @@ set -euo pipefail
 # This scripts maps ~/workspace into the VM then starts the VM.
 
 source "$(dirname "$0")/common_all.sh"
-source "$(dirname "$0")/common_base_vm.sh"
+source "./variant_vm_definitions.sh"
 
 ACTUAL_VM_NAME="${1:-$VM_NAME}"
 
